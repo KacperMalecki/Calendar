@@ -25,5 +25,6 @@ typedef struct{
 void InitButton(Button *button, Rectangle rect, Color normal, Color highlighted, Color pressed);
 void UpdateButton(Button *button, Vector2 mousePosition);
 bool WasButtonPressed(Button *button);  //  if return value is TRUE, then wasPressed variable is set to FALSE
+void ReloadButtonColor(Button *button);
 
 #endif //CALENDAR_BUTTON_H

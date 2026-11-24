@@ -5,6 +5,8 @@
 #include "LanguageTable.h"
 #include "ProgramState.h"
 #include "Settings.h"
+#include "TextFieldButton.h"
+#include "TextureButton.h"
 
 typedef struct{
     //  external data
@@ -15,7 +17,24 @@ typedef struct{
     char* errorMessageDest;
     Texture2D goBackTxtr;
     //  ui data
-    //
+    Color backgroundColor;                          //  background
+    TextFieldLocalized calendarTitle;               //  title text
+    Color titleClr;
+    TextureButton goBackButton;                     //  go back button
+    Color aboutSectionClr;                          //  color for section titles
+    Color aboutDataClr;                             //  color for the text content for any section
+    Color hyperlinkClr;                             //  color for hyperlink button
+    TextFieldLocalized authorSection;               //  author section
+    TextField authorData;
+    TextFieldLocalized releaseDateSection;          //  release date section
+    TextField releaseDateData;
+    TextFieldLocalized programmingLangSection;      //  programming language section
+    TextField programmingLangData;
+    TextFieldLocalized githubSection;               //  github section
+    TextFieldButton githubLinkButton;
+    TextFieldLocalized raylibInfo;                  //  raylib section
+    TextFieldLocalized collegiumWitelonaInfo;       //  Collegium Witelona section
+
     //
     //  TODO:
 }AboutTheProgramState;

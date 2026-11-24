@@ -1,5 +1,6 @@
 #include "ProgramState.h"
 
+#include "AboutTheProgramState.h"
 #include "CalendarState.h"
 #include "ColorTheme.h"
 #include "LanguageTable.h"
@@ -78,6 +79,10 @@ void ProgramLoop() {
                 break;
             case STATE_ABOUT_THE_PROGRAM:
                 //  TODO:
+                AboutTheProgramState sttAbo;
+                InitAboutTheProgramState(&sttAbo, &languageTable, &settings, &colorTheme, &myFont, errorMssg);
+                RunAboutTheProgramState(&sttAbo, &currentState);
+                UnloadAboutTheProgramState(&sttAbo);
                 break;
             default:
                 currentState = STATE_CLOSE_THE_PROGRAM;

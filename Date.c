@@ -1,5 +1,7 @@
 #include "Date.h"
 
+#include <stdio.h>
+
 #include "Utilities.h"
 
 //  https://www.w3schools.com/c/c_date_time.php
@@ -24,11 +26,12 @@ int GetFromSpecificDay(DateType type, time_t time) {
         case DATE_DAY: value = localTime->tm_mday; break;
         case DATE_WEEK_NR:
             //      TODO
-            char buffer[10];
+            char buffer[3];
             // %V gives ISO 8601 week number (01-53)
             strftime(buffer, sizeof(buffer), "%V", localTime);
-            //  TODO char to int
-            //value = localTime->tm_wday;
+            printf("%s", buffer);
+            fflush(stdout);
+            value = (int)buffer[0];
             break;
         case DATE_DAY_NR: value = (localTime->tm_wday == 0)?7:localTime->tm_wday; break;
         case DATE_HOUR: value = localTime->tm_hour; break;

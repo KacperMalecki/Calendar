@@ -1,7 +1,7 @@
 #ifndef CALENDAR_LANGUAGETABLE_H
 #define CALENDAR_LANGUAGETABLE_H
 
-#define NUMBER_OF_LANGUAGE_UNITS 31
+#define NUMBER_OF_LANGUAGE_UNITS 37
 
 typedef struct{
     char* key;

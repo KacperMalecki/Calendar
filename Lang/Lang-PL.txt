@@ -60,3 +60,15 @@ AboutTheProgram
 O programie
 Theme
 Motyw
+Author
+Autor:
+ReleaseDate
+Data wydania:
+ProgrammingLang
+Język programowania:
+RaylibInfo
+Program korzysta z zewnętrznej biblioteki o nazwie raylib.
+GitHubLink
+Link do GitHub'a:
+CollegiumWitelonaInfo
+Projekt na studia dla uczelni Collegium Witelona.

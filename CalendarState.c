@@ -15,6 +15,8 @@ void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTabl
     //  Calendar initialization
     calendarState->calendar = (Calendar){{90.f, 200.f}, {240.f, 135.f}, {8.f, 8.f}};
     calendarState->calendar.textOffsetForWeekNumbers = (Vector2){10,10};
+    calendarState->calendar.fontSize = 50.f;
+    calendarState->calendar.fdw = settings->fdw;
 
     calendarState->languageTable = languageTable;
     calendarState->settings = settings;
@@ -27,6 +29,8 @@ void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTabl
     //  Settings button
     Button* bttn = &calendarState->settingsButton.button;
     InitTextureButton(&calendarState->settingsButton, (Vector2){1846, 10}, bttn->normal, bttn->highlighted, bttn->pressed, &calendarState->settingsTxtr);
+    //  today display
+    InitTodayDisplay(&calendarState->todayDisplay, calendarState->languageTable, font, (Vector2){1360, 60});
 }
 
 void RunCalendarState(CalendarState* calendarState, ProgramState* currentProgramState) {
@@ -73,24 +77,10 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
 };
 
 static void Draw(CalendarState *calendarState) {
+    ClearBackground(calendarState->backgroundColor);
     DrawCalendar(&calendarState->calendar, calendarState->font);
     DrawTextureButton(&calendarState->settingsButton);
-    //
-    //  TESTING AREA BELOW
-    //          vvv
-    DrawText("TEST TEST test test!!! 1: 2: 3: 4: 5:!", 400, 360, 30, RED);
-    DrawText("Küche", 200, 40, 30, RED);
-    char sentence[] = "Żółty płomień";
-    DrawTextEx( *calendarState->font, "oseŹ\nDrabina", (Vector2){0, 0}, 40, 1, BLACK);
-    DrawTextEx( *calendarState->font, "Żółć źłbie ęńś", (Vector2){400, 50}, 60, 1, BLACK);
-    DrawTextEx( *calendarState->font, sentence, (Vector2){400, 100}, 12, 1, BLACK);
-    DrawTextEx(*calendarState->font, "J’aimerais déguster du fromage accompagné d’un verre de vin de très grande qualité.",
-        (Vector2){1920, 0}, 30, 1, PURPLE);
-    DrawTextWithOrigin(calendarState->font, "J’aimerais déguster du fromage accompagné d’un verre de vin de très grande qualité.",
-        (Vector2){1920, 0}, 30, 1, PURPLE, TEXT_RIGHT);
-    unsigned int dec = 0;
-    sscanf("105", "%x", &dec);
-    DrawTextCodepoint(*calendarState->font, 255, (Vector2){100.f, 40.f}, 50, RED);
+    DrawTodayDisplay(&calendarState->todayDisplay);
 }
 
 void OpenSettings(ProgramState* currentProgramState) {
@@ -116,4 +106,7 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     calendarState->settingsButton.button.normal = bttnTheme->normal;
     calendarState->settingsButton.button.highlighted = bttnTheme->highlight;
     calendarState->settingsButton.button.pressed = bttnTheme->pressed;
+    //  background color
+    snglTheme = GetSingleTheme(colorTheme, "BackgroundCal");
+    calendarState->backgroundColor = snglTheme->clr;
 }

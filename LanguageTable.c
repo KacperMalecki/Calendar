@@ -45,6 +45,13 @@ void InitLanguageTable(LanguageTable* languageTable) {
     InitLanguageUnit(&languageTable->languageUnits[28], "ExitToDesktop", "NULL");
     InitLanguageUnit(&languageTable->languageUnits[29], "AboutTheProgram", "NULL");
     InitLanguageUnit(&languageTable->languageUnits[30], "Theme", "NULL");
+    //  info about the program
+    InitLanguageUnit(&languageTable->languageUnits[31], "Author", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[32], "ReleaseDate", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[33], "ProgrammingLang", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[34], "RaylibInfo", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[35], "GitHubLink", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[36], "CollegiumWitelonaInfo", "NULL");
     //
 }
 

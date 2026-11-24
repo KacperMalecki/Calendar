@@ -60,3 +60,15 @@ AboutTheProgram
 À propos du programme
 Theme
 Thème
+Author
+Auteur:
+ReleaseDate
+Date de sortie:
+ProgrammingLang
+Langage de programmation:
+RaylibInfo
+Ce programme utilise une bibliothèque externe appelée raylib.
+GitHubLink
+Lien GitHub:
+CollegiumWitelonaInfo
+Un projet universitaire pour le Collegium Witelona.

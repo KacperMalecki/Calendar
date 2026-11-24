@@ -23,14 +23,12 @@ void InitSettingsState(SettingsState* settingsState, LanguageTable* languageTabl
     //  title
     InitTextFieldLocalized(&settingsState->calendarTitle, font, GetLanguageUnit(languageTable, "Calendar"));
     SetDimensionsForTextField(&settingsState->calendarTitle.setts, (Vector2){960, 25}, 130, TEXT_TOP);
-    settingsState->calendarTitle.setts.color = settingsState->titleClr;
     //  Go Back Button
     Button* bttn = &settingsState->goBackButton.button;
     InitTextureButton(&settingsState->goBackButton, (Vector2){1846, 20}, bttn->normal, bttn->highlighted, bttn->pressed, &settingsState->goBackTxtr);
     //  language section text
     InitTextFieldLocalized(&settingsState->languageSection, font, GetLanguageUnit(languageTable, "Language"));
-    SetDimensionsForTextField(&settingsState->languageSection.setts, (Vector2){150, 250}, 50, TEXT_LEFT);
-    settingsState->languageSection.setts.color = settingsState->settingsSectionClr;
+    SetDimensionsForTextField(&settingsState->languageSection.setts, (Vector2){150, 290}, 50, TEXT_LEFT);
     //  language EN button
     bttn = &settingsState->languageENbutton.button;
     InitTextFieldLocalizedButton(&settingsState->languageENbutton, font, GetLanguageUnit(languageTable, "English"), 50, (Rectangle){600, 247, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
@@ -42,40 +40,37 @@ void InitSettingsState(SettingsState* settingsState, LanguageTable* languageTabl
     InitTextFieldLocalizedButton(&settingsState->languageFRbutton, font, GetLanguageUnit(languageTable, "French"), 50, (Rectangle){1500, 247, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
     //  fullscreen section text
     InitTextFieldLocalized(&settingsState->fullscreenSection, font, GetLanguageUnit(languageTable, "Fullscreen"));
-    SetDimensionsForTextField(&settingsState->fullscreenSection.setts, (Vector2){150, 450}, 50, TEXT_LEFT);
-    settingsState->fullscreenSection.setts.color = settingsState->settingsSectionClr;
+    SetDimensionsForTextField(&settingsState->fullscreenSection.setts, (Vector2){150, 435}, 50, TEXT_LEFT);
     //  fullscreen toggle
     bttn = &settingsState->fullscreenToggle.button;
     InitToggleButton(&settingsState->fullscreenToggle, (Rectangle){600, 397, 150, 80}, bttn->normal, bttn->highlighted, bttn->pressed, settingsState->fullscreenToggle.backgroundColor, settingsState->fullscreenToggle.fillColor, settings->fullscreen);
-    //  fdw section text
-    InitTextFieldLocalized(&settingsState->fdwSection, font, GetLanguageUnit(languageTable, "FDW"));
-    SetDimensionsForTextField(&settingsState->fdwSection.setts, (Vector2){150, 550}, 50, TEXT_LEFT);
-    settingsState->fdwSection.setts.color = settingsState->settingsSectionClr;
-    //  fdw Saturday button
-    bttn = &settingsState->fdwSaturdaybutton.button;
-    InitTextFieldLocalizedButton(&settingsState->fdwSaturdaybutton, font, GetLanguageUnit(languageTable, "Saturday"), 50, (Rectangle){600, 697, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
-    //  fdw Sunday button
-    bttn = &settingsState->fdwSundaybutton.button;
-    InitTextFieldLocalizedButton(&settingsState->fdwSundaybutton, font, GetLanguageUnit(languageTable, "Sunday"), 50, (Rectangle){1050, 697, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
-    //  fdw Monday button
-    bttn = &settingsState->fdwMondaybutton.button;
-    InitTextFieldLocalizedButton(&settingsState->fdwMondaybutton, font, GetLanguageUnit(languageTable, "Monday"), 50, (Rectangle){1500, 697, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
     //  theme section text
     InitTextFieldLocalized(&settingsState->themeSection, font, GetLanguageUnit(languageTable, "Theme"));
-    SetDimensionsForTextField(&settingsState->themeSection.setts, (Vector2){150, 750}, 50, TEXT_LEFT);
-    settingsState->themeSection.setts.color = settingsState->settingsSectionClr;
+    SetDimensionsForTextField(&settingsState->themeSection.setts, (Vector2){150, 590}, 50, TEXT_LEFT);
     //  light theme button
     bttn = &settingsState->themeLightButton.button;
-    InitTextFieldLocalizedButton(&settingsState->themeLightButton, font, GetLanguageUnit(languageTable, "Light"), 50, (Rectangle){600, 847, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
+    InitTextFieldLocalizedButton(&settingsState->themeLightButton, font, GetLanguageUnit(languageTable, "Light"), 50, (Rectangle){600, 550, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
     //  dark theme button
     bttn = &settingsState->themeDarkButton.button;
-    InitTextFieldLocalizedButton(&settingsState->themeDarkButton, font, GetLanguageUnit(languageTable, "Dark"), 50, (Rectangle){1050, 847, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
+    InitTextFieldLocalizedButton(&settingsState->themeDarkButton, font, GetLanguageUnit(languageTable, "Dark"), 50, (Rectangle){1050, 550, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
+    //  fdw section text
+    InitTextFieldLocalized(&settingsState->fdwSection, font, GetLanguageUnit(languageTable, "FDW"));
+    SetDimensionsForTextField(&settingsState->fdwSection.setts, (Vector2){1250, 725}, 50, TEXT_CENTER);
+    //  fdw Saturday button
+    bttn = &settingsState->fdwSaturdaybutton.button;
+    InitTextFieldLocalizedButton(&settingsState->fdwSaturdaybutton, font, GetLanguageUnit(languageTable, "Saturday"), 50, (Rectangle){600, 775, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
+    //  fdw Sunday button
+    bttn = &settingsState->fdwSundaybutton.button;
+    InitTextFieldLocalizedButton(&settingsState->fdwSundaybutton, font, GetLanguageUnit(languageTable, "Sunday"), 50, (Rectangle){1050, 775, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
+    //  fdw Monday button
+    bttn = &settingsState->fdwMondaybutton.button;
+    InitTextFieldLocalizedButton(&settingsState->fdwMondaybutton, font, GetLanguageUnit(languageTable, "Monday"), 50, (Rectangle){1500, 775, 400, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
     //  Quit button
     bttn = &settingsState->quitButton.button;
-    InitTextFieldLocalizedButton(&settingsState->quitButton, font, GetLanguageUnit(languageTable, "ExitToDesktop"), 50, (Rectangle){200, 950, 600, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
+    InitTextFieldLocalizedButton(&settingsState->quitButton, font, GetLanguageUnit(languageTable, "ExitToDesktop"), 50, (Rectangle){150, 950, 800, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
     //  About button
     bttn = &settingsState->aboutStateButton.button;
-    InitTextFieldLocalizedButton(&settingsState->aboutStateButton, font, GetLanguageUnit(languageTable, "AboutTheProgram"), 50, (Rectangle){900, 950, 600, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
+    InitTextFieldLocalizedButton(&settingsState->aboutStateButton, font, GetLanguageUnit(languageTable, "AboutTheProgram"), 50, (Rectangle){1100, 950, 800, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
 }
 
 void RunSettingsState(SettingsState* settingsState, ProgramState* currentProgramState) {
@@ -118,7 +113,6 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
     //  language EN button
     UpdateButton(&settingsState->languageENbutton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->languageENbutton.button) && settingsState->settings->language != LANG_ENGLISH) {
-        //  TODO: change lang to EN
         settingsState->settings->language = LANG_ENGLISH;
         LoadLanguage(settingsState->languageTable, LANG_EN_PATH);
         SetWindowTitle(GetLanguageUnit(settingsState->languageTable, "Calendar")->value);
@@ -126,7 +120,6 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
     //  language PL button
     UpdateButton(&settingsState->languagePLbutton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->languagePLbutton.button) && settingsState->settings->language != LANG_POLISH) {
-        //  TODO: change lang to PL
         settingsState->settings->language = LANG_POLISH;
         LoadLanguage(settingsState->languageTable, LANG_PL_PATH);
         SetWindowTitle(GetLanguageUnit(settingsState->languageTable, "Calendar")->value);
@@ -134,7 +127,6 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
     //  language FR button
     UpdateButton(&settingsState->languageFRbutton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->languageFRbutton.button) && settingsState->settings->language != LANG_FRENCH) {
-        //  TODO: change lang to FR
         settingsState->settings->language = LANG_FRENCH;
         LoadLanguage(settingsState->languageTable, LANG_FR_PATH);
         SetWindowTitle(GetLanguageUnit(settingsState->languageTable, "Calendar")->value);
@@ -173,6 +165,7 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
         //  TODO: change color theme to THEME_LIGHT
         settingsState->settings->theme = THEME_LIGHT;
         LoadColorTheme(settingsState->colorTheme, LIGHT_THEME_PATH);
+        UseColorTheme(settingsState, settingsState->colorTheme);
         //
         //
         //
@@ -183,6 +176,7 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
         //  TODO: change fdw to FDW_MONDAY
         settingsState->settings->theme = THEME_DARK;
         LoadColorTheme(settingsState->colorTheme, DARK_THEME_PATH);
+        UseColorTheme(settingsState, settingsState->colorTheme);
         //
         //
         //
@@ -195,11 +189,7 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
     //  about state button
     UpdateButton(&settingsState->aboutStateButton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->aboutStateButton.button)) {
-        //  TODO: go to ABOUT STATE
-        //*currentProgramState = STATE_ABOUT_THE_PROGRAM;       //  TODO:
-        //
-        //
-        //
+        *currentProgramState = STATE_ABOUT_THE_PROGRAM;
     }
 }
 
@@ -235,56 +225,80 @@ static void UseColorTheme(SettingsState* settingsState, ColorTheme* colorTheme) 
     settingsState->goBackButton.button.normal = bttnTheme->normal;
     settingsState->goBackButton.button.highlighted = bttnTheme->highlight;
     settingsState->goBackButton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->goBackButton.button);
     //  title text
     snglTheme = GetSingleTheme(colorTheme, "TitleText");
-    settingsState->titleClr = snglTheme->clr;
+    settingsState->calendarTitle.setts.color = snglTheme->clr;
     //  settings section text
     snglTheme = GetSingleTheme(colorTheme, "SettingsSectionText");
-    settingsState->settingsSectionClr = snglTheme->clr;
+    settingsState->languageSection.setts.color = snglTheme->clr;
+    settingsState->fullscreenSection.setts.color = snglTheme->clr;
+    settingsState->fdwSection.setts.color = snglTheme->clr;
+    settingsState->themeSection.setts.color = snglTheme->clr;
     //  default button text color
     snglTheme = GetSingleTheme(colorTheme, "DefaultButtonText");
-    settingsState->languageENbutton.textFieldLocalized.setts.color = snglTheme->clr;
     //  default button color
     bttnTheme = GetButtonTheme(colorTheme, "DefaultButton");
     //  -   lang buttons
+    settingsState->languageENbutton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->languageENbutton.button.normal = bttnTheme->normal;
     settingsState->languageENbutton.button.highlighted = bttnTheme->highlight;
     settingsState->languageENbutton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->languageENbutton.button);
+    settingsState->languagePLbutton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->languagePLbutton.button.normal = bttnTheme->normal;
     settingsState->languagePLbutton.button.highlighted = bttnTheme->highlight;
     settingsState->languagePLbutton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->languagePLbutton.button);
+    settingsState->languageFRbutton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->languageFRbutton.button.normal = bttnTheme->normal;
     settingsState->languageFRbutton.button.highlighted = bttnTheme->highlight;
     settingsState->languageFRbutton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->languageFRbutton.button);
     //  -   fdw buttons
+    settingsState->fdwSaturdaybutton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->fdwSaturdaybutton.button.normal = bttnTheme->normal;
     settingsState->fdwSaturdaybutton.button.highlighted = bttnTheme->highlight;
     settingsState->fdwSaturdaybutton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->fdwSaturdaybutton.button);
+    settingsState->fdwSundaybutton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->fdwSundaybutton.button.normal = bttnTheme->normal;
     settingsState->fdwSundaybutton.button.highlighted = bttnTheme->highlight;
     settingsState->fdwSundaybutton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->fdwSundaybutton.button);
+    settingsState->fdwMondaybutton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->fdwMondaybutton.button.normal = bttnTheme->normal;
     settingsState->fdwMondaybutton.button.highlighted = bttnTheme->highlight;
     settingsState->fdwMondaybutton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->fdwMondaybutton.button);
     //  -   theme buttons
+    settingsState->themeLightButton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->themeLightButton.button.normal = bttnTheme->normal;
     settingsState->themeLightButton.button.highlighted = bttnTheme->highlight;
     settingsState->themeLightButton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->themeLightButton.button);
+    settingsState->themeDarkButton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->themeDarkButton.button.normal = bttnTheme->normal;
     settingsState->themeDarkButton.button.highlighted = bttnTheme->highlight;
     settingsState->themeDarkButton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->themeDarkButton.button);
     //  -   state changing buttons
+    settingsState->quitButton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->quitButton.button.normal = bttnTheme->normal;
     settingsState->quitButton.button.highlighted = bttnTheme->highlight;
     settingsState->quitButton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->quitButton.button);
+    settingsState->aboutStateButton.textFieldLocalized.setts.color = snglTheme->clr;
     settingsState->aboutStateButton.button.normal = bttnTheme->normal;
     settingsState->aboutStateButton.button.highlighted = bttnTheme->highlight;
     settingsState->aboutStateButton.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->aboutStateButton.button);
     //  default toggle color
     bttnTheme = GetButtonTheme(colorTheme, "DefaultToggle");
     settingsState->fullscreenToggle.button.normal = bttnTheme->normal;
     settingsState->fullscreenToggle.button.highlighted = bttnTheme->highlight;
     settingsState->fullscreenToggle.button.pressed = bttnTheme->pressed;
+    ReloadButtonColor(&settingsState->fullscreenToggle.button);
     //  default toggle background
     snglTheme = GetSingleTheme(colorTheme, "DefaultToggleBackground");
     settingsState->fullscreenToggle.backgroundColor = snglTheme->clr;

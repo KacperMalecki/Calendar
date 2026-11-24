@@ -14,6 +14,7 @@ const char* LIGHT_THEME_PATH = "Themes/LightTheme.txt";
 const char* DARK_THEME_PATH = "Themes/DarkTheme.txt";
 const char* SETTINGS_TEXTURE_PATH = "Images/SettingsTexture.png";
 const char* GOBACK_TEXTURE_PATH = "Images/GoBackTexture.png";
+const char* GITHUB_LINK = "https://github.com/KacperMalecki/Calendar";
 
 int main(void)
 {

@@ -27,7 +27,7 @@ bool LoadSettings(Settings* settings, const char* filePath) {
         //  first day of the week
         if (strcmp(fdw, "Monday") == 0)             {settings->fdw = FDW_MONDAY;}
         else if (strcmp(fdw, "Saturday") == 0)      {settings->fdw = FDW_SATURDAY;}
-        else if (strcmp(fdw, "Sunday") == 0)        {settings->fdw = FDW_MONDAY;}
+        else if (strcmp(fdw, "Sunday") == 0)        {settings->fdw = FDW_SUNDAY;}
         //  theme
         if (strcmp(theme, "Light") == 0)        {settings->theme = THEME_LIGHT;}
         else if (strcmp(theme, "Dark") == 0)    {settings->theme = THEME_DARK;}
@@ -109,7 +109,7 @@ void FDWToString(char* str,FirstDayOfTheWeek fdw) {
     if (str != nullptr) {
         switch (fdw) {
             case FDW_MONDAY:    strcpy(str, "Monday");  break;
-            case FDW_SATURDAY:  strcpy(str, "Satuday"); break;
+            case FDW_SATURDAY:  strcpy(str, "Saturday"); break;
             case FDW_SUNDAY:    strcpy(str, "Sunday");  break;
             default:            strcpy(str, "Unknown"); break;
         }

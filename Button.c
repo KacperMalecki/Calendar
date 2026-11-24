@@ -1,5 +1,7 @@
 #include "Button.h"
 
+#include "RaylibExtension.h"
+
 void ChangeState(Button *button, ButtonState newState) {
     if (newState != button->state) {
         button->state = newState;
@@ -70,4 +72,16 @@ bool WasButtonPressed(Button *button) {
         button->wasPressed = false;
     }
     return result;
+}
+
+void ReloadButtonColor(Button *button) {
+    if (button->state == BUTTON_NORMAL && !CompareColors(&button->currentClr, &button->normal)) {
+        button->currentClr = button->normal;
+    }
+    else if (button->state == BUTTON_HIGHLIGHTED && !CompareColors(&button->currentClr, &button->highlighted)) {
+        button->currentClr = button->highlighted;
+    }
+    else if (button->state == BUTTON_PRESSED && !CompareColors(&button->currentClr, &button->pressed)) {
+        button->currentClr = button->pressed;
+    }
 }

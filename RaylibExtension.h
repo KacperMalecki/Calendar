@@ -18,5 +18,6 @@ typedef enum{
 void DrawTextWithOrigin(Font* font, const char* text, Vector2 position, float fontSize, float spacing, Color tint, TextOrigin type);
 void WorldToScreenPosition(Vector2 worldPosition, Vector2* screenPosition, Vector2 worldSize);
 void ChangeColorByDelta(Color* src, Vector4 delta);
+bool CompareColors(Color* color1, Color* color2);
 
 #endif //CALENDAR_RAYLIBEXTENSION_H

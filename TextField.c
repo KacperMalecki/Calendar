@@ -5,7 +5,7 @@ static void InitTextFieldBase(TextFieldBase* textFieldBase, Font* font) {
     textFieldBase->position = (Vector2){0, 0};
     textFieldBase->size = 10;
     textFieldBase->spacing = 1;
-    textFieldBase->color = BLACK;
+    //textFieldBase->color = BLACK;     //  TODO: remove it
     textFieldBase->origin = TEXT_CENTER;
 }
 

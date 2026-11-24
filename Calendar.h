@@ -3,6 +3,7 @@
 
 #include "Tile.h"
 #include "LanguageTable.h"
+#include "Settings.h"
 
 typedef struct{
     Vector2 position;
@@ -17,12 +18,17 @@ typedef struct{
     Color normalOutDayClr;
     Color weekendOutDayClr;
     Font* font;
+    float fontSize;
     char weekNumbers[6][3];     //  rows description
     Vector2 textOffsetForWeekNumbers;
     LanguageUnit *dayName[7];       //  days of the week
     LanguageUnit *monthsName[12];   //  months
+    FirstDayOfTheWeek fdw;
 
+    TextField rowsDesc[6];
+    TextFieldLocalized columnsDesc[7];
     Tile tiles[6][7];
+    char tilesText[6][7][4];
 
 }Calendar;
 

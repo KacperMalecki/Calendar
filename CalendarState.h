@@ -6,6 +6,7 @@
 #include "ProgramState.h"
 #include "Settings.h"
 #include "TextureButton.h"
+#include "TodayDisplay.h"
 
 typedef struct{
     //  external data
@@ -16,8 +17,10 @@ typedef struct{
     char* errorMessageDest;
     Texture2D settingsTxtr;
     //  ui data
+    Color backgroundColor;
     Calendar calendar;
     TextureButton settingsButton;
+    TodayDisplay todayDisplay;
 }CalendarState;
 
 void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, ColorTheme* colorTheme, Font* font, char* errorMessage);

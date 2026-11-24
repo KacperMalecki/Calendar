@@ -32,3 +32,11 @@ void ChangeColorByDelta(Color* src, Vector4 delta) {
     src->b = (unsigned char)(ClampInt((int)(src->b) + (int)(delta.z), 0, 255));
     src->a = (unsigned char)(ClampInt((int)(src->a) + (int)(delta.w), 0, 255));
 }
+
+bool CompareColors(Color* color1, Color* color2) {
+    bool result = false;
+    if (color1->r == color2->r && color1->g == color2->g && color1->b == color2->b && color1->a == color2->a) {
+        result = true;
+    }
+    return result;
+}
