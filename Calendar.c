@@ -6,8 +6,8 @@
 #include "Date.h"
 #include "raylib.h"
 
-static void FillWeekNumbers(Calendar *calendar);
-static void FillDayNumbers(Calendar *calendar);
+static void FillWeekNumbers(Calendar *calendar, int year, int month);
+static void FillDayNumbers(Calendar *calendar, int year, int month);
 
 void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font) {
     Vector2 tileSize = calendar->tileSize;
@@ -24,16 +24,13 @@ void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font) 
             tileSize.x, tileSize.y}, calendar->normalDayClr, calendar->highlightedDayClr, calendar->pressedDayClr, font, "??.");
             calendar->tiles[i][j].dayNr.setts.size = calendar->fontSize;
             SetTextOffsetForTile(&calendar->tiles[i][j], calendar->textOffsetForWeekNumbers);
-                //(Color){150,150,150,255}, (Color){120,120,120,255}, (Color){90,90,90,255}); //  TEST TEST TEST
-            /*if ((i + j) % 2 == 0) {                     //  TEST TEST TEST TEST TEST TEST
-                calendar->tiles[i][j].color = RED;      //  TEST TEST TEST TEST TEST TEST
-            }
-            else
-                calendar->tiles[i][j].color = BLUE;*/     //  TEST TEST TEST TEST TEST TEST
         }
     }
-    FillWeekNumbers(calendar);
-    FillDayNumbers(calendar);
+
+    //  setting up calendar for current month
+    time_t today = time(nullptr);
+    struct tm *loc = localtime(&today);
+    SetMonthForCalendar(calendar, loc->tm_year + 1900, loc->tm_mon + 1);
 
     ReloadLanguage(calendar, languageTable);
 
@@ -41,7 +38,6 @@ void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font) 
     for (int i = 0; i < 6; i++) {
         InitTextField(&calendar->rowsDesc[i], calendar->font, calendar->weekNumbers[i]);
         SetDimensionsForTextField(&calendar->rowsDesc[i].setts, (Vector2){calPos.x - 5.f, calPos.y + tileSize.y / 2 + (float)i * (tileSize.y + spacing.y)}, 50.f, TEXT_RIGHT);
-        calendar->rowsDesc[i].setts.color = BLACK;
     }
     //  columns desc
     int firstDayOfTheWeek = 0;
@@ -54,7 +50,6 @@ void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font) 
     for (int i = 0; i < 7; i++) {
         InitTextFieldLocalized(&calendar->columnsDesc[i], calendar->font, calendar->dayName[(firstDayOfTheWeek + i) % 7]);
         SetDimensionsForTextField(&calendar->columnsDesc[i].setts, (Vector2){calPos.x + i * (tileSize.x +spacing.x), calPos.y - tileSize.y / 5}, 30.f, TEXT_LEFT);
-        calendar->columnsDesc[i].setts.color = BLACK;
     }
 }
 
@@ -104,23 +99,51 @@ void ReloadLanguage(Calendar *calendar, LanguageTable *languageTable) {
     calendar->monthsName[11] = GetLanguageUnit(languageTable, "December");
 }
 
-static void FillWeekNumbers(Calendar *calendar) {
-    int weekNumber = GetFromToday(DATE_WEEK_NR);
+void SetMonthForCalendar(Calendar* calendar, int year, int month) {
+    FillDayNumbers(calendar, year, month);
+    FillWeekNumbers(calendar, year, month);
+}
+
+void SetTextColorsForCalendar(Calendar* calendar, Color externalTextClr, Color internalTextClr) {
+    //  tiles text
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 7; j++) {
+            calendar->tiles[i][j].dayNr.setts.color = internalTextClr;
+        }
+    }
+    //  columns and rows desc text
+    for (int i = 0; i < 7; i++) {
+        calendar->columnsDesc[i].setts.color = externalTextClr;
+        if (i < 6) {
+            calendar->rowsDesc[i].setts.color = externalTextClr;
+        }
+    }
+}
+
+static void FillWeekNumbers(Calendar *calendar, int year, int month) {
+    int weekNumber;
+    struct tm first = GetFirstDayFromTheCalendarPage(calendar->fdw, year, month);
     for (int i = 0, j; i < 6; i++) {
+        weekNumber = GetWeekNumber(calendar->fdw, mktime(&first));
+        if (first.tm_year + 1900 != year) {
+            weekNumber = 1;
+        }
         sprintf(calendar->weekNumbers[i], "%d", weekNumber);
         j = (weekNumber > 9) ? 1 : 0;
         calendar->weekNumbers[i][j+1] = '.';
         calendar->weekNumbers[i][j+2] = 0;
-
+        first.tm_mday += 7;
     }
 }
 
-static void FillDayNumbers(Calendar *calendar) {
+static void FillDayNumbers(Calendar *calendar, int year, int month) {
     time_t today = time(nullptr);
     struct tm *loc = localtime(&today);
-    int currentMonth = loc->tm_mon;
+    loc->tm_mon = month - 1;
+    loc->tm_year = year - 1900;
     loc->tm_mday = 1;
     mktime(loc);
+    int currentMonth = loc->tm_mon;
     switch (calendar->fdw) {
         case FDW_SATURDAY:  loc->tm_mday -= (loc->tm_wday == 6)? 0: (loc->tm_wday + 1);     break;
         case FDW_SUNDAY:    loc->tm_mday -= loc->tm_wday;                                   break;

@@ -54,6 +54,8 @@ add_executable(Calendar WIN32
         ToggleButton.c
         ToggleButton.h
         AboutTheProgramState.c
-        AboutTheProgramState.h)
+        AboutTheProgramState.h
+        MonthSelector.c
+        MonthSelector.h)
 
 target_link_libraries(Calendar PRIVATE raylib)

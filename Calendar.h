@@ -19,7 +19,7 @@ typedef struct{
     Color weekendOutDayClr;
     Font* font;
     float fontSize;
-    char weekNumbers[6][3];     //  rows description
+    char weekNumbers[6][4];     //  rows description
     Vector2 textOffsetForWeekNumbers;
     LanguageUnit *dayName[7];       //  days of the week
     LanguageUnit *monthsName[12];   //  months
@@ -36,5 +36,7 @@ void InitCalendar(Calendar *calendar, LanguageTable* languageTable, Font* font);
 void DrawCalendar(Calendar *calendar, Font* font);
 void UpdateCalendar(Calendar *calendar, Vector2 mousePosition);
 void ReloadLanguage(Calendar *calendar, LanguageTable *languageTable);
+void SetMonthForCalendar(Calendar* calendar, int year, int month);
+void SetTextColorsForCalendar(Calendar* calendar, Color externalTextClr, Color internalTextClr);
 
 #endif //CALENDAR_CALENDAR_H

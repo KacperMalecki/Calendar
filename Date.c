@@ -1,10 +1,6 @@
 #include "Date.h"
-
 #include <stdio.h>
-
 #include "Utilities.h"
-
-//  https://www.w3schools.com/c/c_date_time.php
 
 int GetCurrentYear() {              //  IS IT NEEDED?????????????
     time_t today = time(nullptr);
@@ -40,6 +36,66 @@ int GetFromSpecificDay(DateType type, time_t time) {
         default: value = -1; break;
     }
     return value;
+}
+
+int GetWeekNumber(FirstDayOfTheWeek type, time_t ref) {
+    int weekNumber = 1;
+    //  first occurrence
+    int FOday;
+    time_t today = ref, firstOccurrence = ref;
+    struct tm *loc = localtime(&firstOccurrence);
+    loc->tm_mon = 0;
+    loc->tm_mday = 1;
+    mktime(loc);
+    for (int i = 0; i < 7; i++) {
+        switch (type) {
+            case FDW_SATURDAY:
+                if (loc->tm_wday == 6) {
+                    i = 7;
+                }
+                break;
+            case FDW_SUNDAY:
+                if (loc->tm_wday == 0) {
+                    i = 7;
+                }
+                break;
+            case FDW_MONDAY:
+                if (loc->tm_wday == 1) {
+                    i = 7;
+                }
+                break;
+        }
+        if (i != 7) {
+            loc->tm_mday++;
+            mktime(loc);
+        }
+    }
+    FOday = loc->tm_yday;
+    loc = localtime(&today);
+    mktime(loc);
+    //  calculation
+    if (FOday == 0) {
+        weekNumber = loc->tm_yday / 7 + 1;
+    }
+    else {
+        weekNumber = (loc->tm_yday < FOday)?1: ((loc->tm_yday - FOday) / 7 + 2);
+    }
+    return weekNumber;
+}
+
+struct tm GetFirstDayFromTheCalendarPage(FirstDayOfTheWeek type, int year, int month) {
+    struct tm firstDay = {};
+    firstDay.tm_year = year - 1900;
+    firstDay.tm_mon = month - 1;
+    firstDay.tm_mday = 1;
+    mktime(&firstDay);
+    switch (type) {
+        case FDW_SATURDAY:  firstDay.tm_mday -= (firstDay.tm_wday == 6)? 0: (firstDay.tm_wday + 1);     break;
+        case FDW_SUNDAY:    firstDay.tm_mday -= firstDay.tm_wday;                                   break;
+        case FDW_MONDAY:    firstDay.tm_mday -= (firstDay.tm_wday == 0)? 6: (firstDay.tm_wday - 1);     break;
+    }
+    mktime(&firstDay);
+    return firstDay;
 }
 
 const char* DayOfTheWeekToString(int dayOfTheWeek) {

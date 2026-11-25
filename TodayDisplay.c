@@ -1,16 +1,14 @@
 #include "TodayDisplay.h"
-
 #include <stdio.h>
-#include <string.h>
-
 #include "Date.h"
 
 void InitTodayDisplay(TodayDisplay* tdyDisplay, LanguageTable* languageTable, Font* font, Vector2 position) {
+    int dayNr = GetFromToday(DATE_DAY);
     sprintf(tdyDisplay->year, "%d", GetFromToday(DATE_YEAR));
     tdyDisplay->monthLang = GetLanguageUnit(languageTable, MonthNumberToString(GetFromToday(DATE_MONTH)));
-    sprintf(tdyDisplay->dayNr, "%d", GetFromToday(DATE_DAY));
-    tdyDisplay->dayNr[strlen(tdyDisplay->dayNr)] = '.';
-    tdyDisplay->dayNr[strlen(tdyDisplay->dayNr) + 1] = 0;
+    sprintf(tdyDisplay->dayNr, "%d", dayNr);
+    tdyDisplay->dayNr[(dayNr > 9)?2:1] = '.';
+    tdyDisplay->dayNr[(dayNr > 9)?3:2] = 0;
     tdyDisplay->dayOfTheWeekLang = GetLanguageUnit(languageTable, DayOfTheWeekToString(GetFromToday(DATE_DAY_NR)));
 
     InitTextField(&tdyDisplay->yearText, font, tdyDisplay->year);
@@ -20,15 +18,9 @@ void InitTodayDisplay(TodayDisplay* tdyDisplay, LanguageTable* languageTable, Fo
 
     SetPositionForTodayDisplay(tdyDisplay, position);
 
-
-    //  test
-    tdyDisplay->yearText.setts.color = BLACK;
     tdyDisplay->yearText.setts.size = 50.f;
-    tdyDisplay->monthText.setts.color = BLACK;
     tdyDisplay->monthText.setts.size = 50.f;
-    tdyDisplay->dayText.setts.color = BLACK;
     tdyDisplay->dayText.setts.size = 50.f;
-    tdyDisplay->dayOfTheWeekText.setts.color = BLACK;
     tdyDisplay->dayOfTheWeekText.setts.size = 50.f;
 }
 

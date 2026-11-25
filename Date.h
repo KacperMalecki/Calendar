@@ -1,6 +1,7 @@
 #ifndef CALENDAR_DATE_H
 #define CALENDAR_DATE_H
 #include <time.h>
+#include "Settings.h"
 
 typedef enum{
     DATE_YEAR,
@@ -16,6 +17,8 @@ typedef enum{
 int GetCurrentYear();
 int GetFromToday(DateType type);
 int GetFromSpecificDay(DateType type, time_t time);
+int GetWeekNumber(FirstDayOfTheWeek type, time_t ref);
+struct tm GetFirstDayFromTheCalendarPage(FirstDayOfTheWeek type, int year, int month);
 
 const char* DayOfTheWeekToString(int dayOfTheWeek);
 const char* MonthNumberToString(int monthNumber);

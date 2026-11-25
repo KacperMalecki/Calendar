@@ -13,6 +13,8 @@ const char* LANG_FR_PATH = "Lang/Lang-FR.txt";
 const char* LIGHT_THEME_PATH = "Themes/LightTheme.txt";
 const char* DARK_THEME_PATH = "Themes/DarkTheme.txt";
 const char* SETTINGS_TEXTURE_PATH = "Images/SettingsTexture.png";
+const char* LEFT_ARROW_TEXTURE_PATH = "Images/ArrowLeft.png";
+const char* RIGHT_ARROW_TEXTURE_PATH = "Images/ArrowRight.png";
 const char* GOBACK_TEXTURE_PATH = "Images/GoBackTexture.png";
 const char* GITHUB_LINK = "https://github.com/KacperMalecki/Calendar";
 

@@ -3,6 +3,7 @@
 
 #include "Calendar.h"
 #include "ColorTheme.h"
+#include "MonthSelector.h"
 #include "ProgramState.h"
 #include "Settings.h"
 #include "TextureButton.h"
@@ -16,11 +17,14 @@ typedef struct{
     Font* font;
     char* errorMessageDest;
     Texture2D settingsTxtr;
+    Texture2D previousMonthTxtr;
+    Texture2D nextMonthTxtr;
     //  ui data
     Color backgroundColor;
     Calendar calendar;
     TextureButton settingsButton;
     TodayDisplay todayDisplay;
+    MonthSelector monthSelector;
 }CalendarState;
 
 void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, ColorTheme* colorTheme, Font* font, char* errorMessage);

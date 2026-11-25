@@ -9,19 +9,19 @@ TextColor01
 0 0 0 255
 single
 BackgroundCal
-180 180 180 255
+220 220 220 255
 button
 CalendarNormalTile
-150 150 150 255 120 120 120 255 90 90 90 255
+210 210 210 255 180 180 180 255 150 150 150 255
 button
 CalendarWeekendTile
 255 150 150 255 225 120 120 255 195 90 90 255
 single
 CalendarOutNormalTile
-70 70 70 255
+100 100 100 255
 single
 CalendarOutWeekendTile
-50 50 50 255
+150 90 90 255
 button
 SettingsButton
 100 100 100 255 70 70 70 255 40 40 40 255
@@ -36,7 +36,7 @@ TitleText
 100 40 40 255
 single
 SettingsSectionText
-230 80 80 255
+50 50 50 255
 button
 DefaultToggle
 150 150 150 255 120 120 120 255 90 90 90 255
@@ -46,3 +46,9 @@ DefaultToggleBackground
 single
 DefaultToggleFill
 130 130 130 255
+single
+SectionDataText
+75 75 75 255
+single
+HyperlinkText
+50 50 160 255
