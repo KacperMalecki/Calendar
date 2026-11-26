@@ -1,3 +1,4 @@
+3
 2026 11 4 10 15 2026 11 4 11 0
 Wizyta u lekarza
 3
@@ -7,3 +8,8 @@ Dr Kowalski
 2026 11 12 18 0 2026 11 12 21 15
 Wyjście na kawę :]
 0
+2026 12 12 18 0 2026 12 12 21 15
+heeee?
+2
+CoOo?
+halu?>

@@ -52,3 +52,6 @@ SectionDataText
 single
 HyperlinkText
 50 50 160 255
+single
+EventIndicator
+210 70 70 255

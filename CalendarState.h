@@ -13,6 +13,8 @@ typedef struct{
     //  external data
     LanguageTable* languageTable;
     Settings* settings;
+    Event** events;
+    int *nrOfEvents;
     ColorTheme* colorTheme;
     Font* font;
     char* errorMessageDest;
@@ -27,7 +29,7 @@ typedef struct{
     MonthSelector monthSelector;
 }CalendarState;
 
-void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, ColorTheme* colorTheme, Font* font, char* errorMessage);
+void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, Event** events, int* nrOfEvents, ColorTheme* colorTheme, Font* font, char* errorMessage);
 void RunCalendarState(CalendarState* calendarState, ProgramState* currentProgramState);
 void UnloadCalendarState(CalendarState* calendarState);
 

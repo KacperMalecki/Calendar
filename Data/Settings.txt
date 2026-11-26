@@ -1,5 +1,5 @@
-1920 1080
-1
-English
+1920 1129
+0
+Polish
 Monday
-Light
+Dark

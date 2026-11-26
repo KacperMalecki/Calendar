@@ -24,6 +24,9 @@ typedef struct{
     LanguageUnit *dayName[7];       //  days of the week
     LanguageUnit *monthsName[12];   //  months
     FirstDayOfTheWeek fdw;
+    Color eventClr;
+    Event** events;
+    int *numberOfEvents;
 
     TextField rowsDesc[6];
     TextFieldLocalized columnsDesc[7];
@@ -32,7 +35,7 @@ typedef struct{
 
 }Calendar;
 
-void InitCalendar(Calendar *calendar, LanguageTable* languageTable, Font* font);
+void InitCalendar(Calendar *calendar, LanguageTable* languageTable, Font* font, Event** events, int* numberOfEvents);
 void DrawCalendar(Calendar *calendar, Font* font);
 void UpdateCalendar(Calendar *calendar, Vector2 mousePosition);
 void ReloadLanguage(Calendar *calendar, LanguageTable *languageTable);

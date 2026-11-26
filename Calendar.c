@@ -8,13 +8,16 @@
 
 static void FillWeekNumbers(Calendar *calendar, int year, int month);
 static void FillDayNumbers(Calendar *calendar, int year, int month);
+static void LoadEventsIntoCalendar(Calendar* calendar, int year, int month);
 
-void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font) {
+void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font, Event** events, int* numberOfEvents) {
     Vector2 tileSize = calendar->tileSize;
     Vector2 calPos = calendar->position;
     Vector2 spacing = calendar->spacing;
 
     calendar->font = font;
+    calendar->events = events;
+    calendar->numberOfEvents = numberOfEvents;
 
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 7; j++) {
@@ -56,7 +59,7 @@ void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font) 
 void DrawCalendar(Calendar *calendar, Font* font) {
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 7; j++) {
-            DrawTile(&calendar->tiles[i][j]);
+            DrawTile(&calendar->tiles[i][j], calendar->eventClr);
         }
     }
     for (int i = 0; i < 6; i++) {
@@ -102,6 +105,7 @@ void ReloadLanguage(Calendar *calendar, LanguageTable *languageTable) {
 void SetMonthForCalendar(Calendar* calendar, int year, int month) {
     FillDayNumbers(calendar, year, month);
     FillWeekNumbers(calendar, year, month);
+    LoadEventsIntoCalendar(calendar, year, month);
 }
 
 void SetTextColorsForCalendar(Calendar* calendar, Color externalTextClr, Color internalTextClr) {
@@ -152,6 +156,9 @@ static void FillDayNumbers(Calendar *calendar, int year, int month) {
     mktime(loc);
     for (int i = 0; i < 6; i++) {
         for (int j = 0, k = 0; j < 7; j++) {
+            calendar->tiles[i][j].year = loc->tm_year + 1900;
+            calendar->tiles[i][j].month = loc->tm_mon + 1;
+            calendar->tiles[i][j].day = loc->tm_mday;
             //  set number
             calendar->tilesText[i][j][0] = 0;
             k = loc->tm_mday;
@@ -174,6 +181,22 @@ static void FillDayNumbers(Calendar *calendar, int year, int month) {
             ReloadButtonColor(&calendar->tiles[i][j].button);
             loc->tm_mday++;
             mktime(loc);
+        }
+    }
+}
+
+static void LoadEventsIntoCalendar(Calendar* calendar, int year, int month) {
+    //  TODO:
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 7; j++) {
+            calendar->tiles[i][j].nrOfEvents = 0;
+            if (calendar->tiles[i][j].year == year && calendar->tiles[i][j].month == month) {
+                for (int k = 0; k < *calendar->numberOfEvents; k++) {
+                    if (calendar->tiles[i][j].nrOfEvents < MAX_NUMBER_OF_EVENTS_PER_DAY && (*calendar->events)[k].beginYear == year && (*calendar->events)[k].beginMonth == month &&  (*calendar->events)[k].beginDay == calendar->tiles[i][j].day) {
+                        calendar->tiles[i][j].events[calendar->tiles[i][j].nrOfEvents++] = &(*calendar->events)[k];
+                    }
+                }
+            }
         }
     }
 }

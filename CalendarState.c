@@ -11,7 +11,7 @@ static void Draw(CalendarState *calendarState);
 void OpenSettings(ProgramState* currentProgramState);
 static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme);
 
-void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, ColorTheme* colorTheme, Font* font, char* errorMessage) {
+void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, Event** events, int* nrOfEvents, ColorTheme* colorTheme, Font* font, char* errorMessage) {
     //  Load texture
     calendarState->settingsTxtr = LoadTexture(SETTINGS_TEXTURE_PATH);      //  TODO: error check
     calendarState->previousMonthTxtr = LoadTexture(LEFT_ARROW_TEXTURE_PATH);  //  TODO: change texture to an arrow
@@ -24,12 +24,14 @@ void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTabl
 
     calendarState->languageTable = languageTable;
     calendarState->settings = settings;
+    calendarState->events = events;
+    calendarState->nrOfEvents = nrOfEvents;
     calendarState->colorTheme = colorTheme;
     calendarState->font = font;
     calendarState->errorMessageDest = errorMessage;
     UseColorTheme(calendarState, colorTheme);
 
-    InitCalendar(&calendarState->calendar, calendarState->languageTable, calendarState->font);
+    InitCalendar(&calendarState->calendar, calendarState->languageTable, calendarState->font, calendarState->events, calendarState->nrOfEvents);
     //  Settings button
     Button* bttn = &calendarState->settingsButton.button;
     InitTextureButton(&calendarState->settingsButton, (Vector2){1846, 10}, bttn->normal, bttn->highlighted, bttn->pressed, &calendarState->settingsTxtr);
@@ -114,6 +116,7 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     calendarState->calendar.weekendHighlightedDayClr = bttnTheme->highlight;
     calendarState->calendar.weekendPressedDayClr = bttnTheme->pressed;
     calendarState->calendar.weekendOutDayClr = snglTheme->clr;
+    calendarState->calendar.eventClr = GetSingleTheme(colorTheme, "EventIndicator")->clr;
     SetTextColorsForCalendar(&calendarState->calendar, GetSingleTheme(colorTheme, "TitleText")->clr, GetSingleTheme(colorTheme, "DefaultButtonText")->clr);
     //  settings button - colors
     bttnTheme = GetButtonTheme(colorTheme, "SettingsButton");

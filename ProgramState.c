@@ -1,8 +1,12 @@
 #include "ProgramState.h"
 
+#include <stdio.h>
+#include <stdlib.h>
+
 #include "AboutTheProgramState.h"
 #include "CalendarState.h"
 #include "ColorTheme.h"
+#include "Event.h"
 #include "LanguageTable.h"
 #include "Settings.h"
 #include "raylib.h"
@@ -21,8 +25,8 @@ extern const char* LANG_FR_PATH;
 extern const char* LIGHT_THEME_PATH;
 extern const char* DARK_THEME_PATH;
 
-static bool LoadData(Settings *settings, LanguageTable* languageTable, ColorTheme* colorTheme);    //  TODO - there will be events to load
-static bool SaveData(Settings *settings);                                  //  TODO - save events
+static bool LoadData(Settings *settings, Event** events, int* nrOfEvents, LanguageTable* languageTable, ColorTheme* colorTheme);    //  TODO - there will be events to load
+static bool SaveData(Settings *settings, Event** events, int* nrOfEvents);                                  //  TODO - save events
 static void BuildWindow(Vector2 screenSize, bool fullscreen);
 
 void ProgramLoop() {
@@ -35,13 +39,16 @@ void ProgramLoop() {
     Settings settings;
     LanguageTable languageTable;
     ColorTheme colorTheme;
+    Event* events = nullptr;
+    int nrOfEvents = 0;
 
     InitLanguageTable(&languageTable);
     InitColorTheme(&colorTheme);
 
-    LoadData(&settings, &languageTable, &colorTheme);
+    LoadData(&settings, &events, &nrOfEvents, &languageTable, &colorTheme);
 
     //  Load events
+    LoadEvents(&events, EVENTS_PATH, &nrOfEvents);
     /*
      *  TODO
      *
@@ -63,7 +70,7 @@ void ProgramLoop() {
         switch (currentState) {
             case STATE_CALENDAR:
                 CalendarState sttCal;
-                InitCalendarState(&sttCal, &languageTable, &settings, &colorTheme, &myFont, errorMssg);
+                InitCalendarState(&sttCal, &languageTable, &settings, &events, &nrOfEvents, &colorTheme, &myFont, errorMssg);
                 RunCalendarState(&sttCal, &currentState);
                 UnloadCalendarState(&sttCal);
                 break;
@@ -94,7 +101,7 @@ void ProgramLoop() {
     //  save data and close the program
     if (currentState == STATE_CLOSE_THE_PROGRAM) {
         //  run state
-        SaveData(&settings);
+        SaveData(&settings, &events, &nrOfEvents);
 
     }
     //  resize the window and show error message
@@ -129,7 +136,7 @@ void ScaleMousePosition(Vector2* mousePosScaled) {
     WorldToScreenPosition(GetMousePosition(), mousePosScaled, (Vector2){REFERENCE_WIDTH, REFERENCE_HEIGHT});
 }
 
-bool LoadData(Settings *settings, LanguageTable* languageTable, ColorTheme* colorTheme) {
+bool LoadData(Settings *settings, Event** events, int* nrOfEvents, LanguageTable* languageTable, ColorTheme* colorTheme) {
     bool result = true;
     //  char errorMssg[256] = "";           TODO - Pass an error message and show it to the user!!!!!!!!!
     //  Settings
@@ -144,6 +151,16 @@ bool LoadData(Settings *settings, LanguageTable* languageTable, ColorTheme* colo
         else if (!GenerateSettingsFile(settings, SETTINGS_PATH)) {
             /*
              *  The program could not generate a new settings file!     TODO
+             *  ERROR - HANDLE IT IN SOME WAY!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+             */
+            result = false;
+        }
+    }
+    //  Events
+    if (!LoadEvents(events, EVENTS_PATH, nrOfEvents)) {
+        if (FileExists(EVENTS_PATH)) {
+            /*
+             *  Corrupted "events.txt" file!  TODO
              *  ERROR - HANDLE IT IN SOME WAY!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
              */
             result = false;
@@ -221,7 +238,7 @@ bool LoadData(Settings *settings, LanguageTable* languageTable, ColorTheme* colo
     return result;
 }
 
-bool SaveData(Settings *settings) {
+bool SaveData(Settings *settings, Event** events, int* nrOfEvents) {
     bool result = true;
     //  Save settings
     settings->resolutionWidth = GetScreenWidth();
@@ -236,13 +253,13 @@ bool SaveData(Settings *settings) {
         result = false;
     }
     //  Save events
-    //if (!SaveEvents(events, EVENTS_PATH)) {
-    //    /*
-    //    *  The program could not save changes to "Events.txt"! Some data might be lost!
-    //    *  ERROR - HANDLE IT IN SOME WAY!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //    */
-    //    result = false;
-    //}
+    if (!SaveEvents(events, EVENTS_PATH, nrOfEvents)) {
+        /*
+        *  The program could not save changes to "Events.txt"! Some data might be lost!
+        *  ERROR - HANDLE IT IN SOME WAY!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        */
+        result = false;
+    }
     return result;
 }
 
