@@ -41,6 +41,10 @@ void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTabl
     bttn = &calendarState->monthSelector.previousMonth.button;
     InitMonthSelector(&calendarState->monthSelector, &calendarState->calendar, font, languageTable, bttn->normal, bttn->highlighted, bttn->pressed, &calendarState->previousMonthTxtr, &calendarState->nextMonthTxtr);
     SetPositionForMonthSelector(&calendarState->monthSelector, (Vector2){90.f, 85.f});
+    //  Events List Window
+    InitEventsList(&calendarState->eventsListWindow, languageTable, font, events, calendarState->nrOfEvents);
+    //  Event Editor Window
+    InitEventEditor(&calendarState->eventEditor, languageTable, font);
 }
 
 void RunCalendarState(CalendarState* calendarState, ProgramState* currentProgramState) {
@@ -71,23 +75,61 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
     //  scaling mouse position
     Vector2 mousePosScaled;
     ScaleMousePosition(&mousePosScaled);
-    //  Events / Input
+
+    //  UPDATE
+    //  Fullscreen hotkey
     if (IsKeyReleased(KEY_SPACE)) {
         ToggleFullscreen();
         if (!IsWindowFullscreen()) {
             MaximizeWindow();
         }
     }
-    //  UPDATE
-    //  Calendar
-    UpdateCalendar(&calendarState->calendar, mousePosScaled);
-    //  settings button
-    UpdateButton(&calendarState->settingsButton.button, mousePosScaled);
-    if (WasButtonPressed(&calendarState->settingsButton.button)) {
-        *currentProgramState = STATE_SETTINGS;
+    if (WasClosedEventsList(&calendarState->eventsListWindow)) {
+        calendarState->eventsListWindow.active = false;
+        calendarState->eventsListWindow.hidden = true;
     }
-    //  Month selector
-    UpdateMonthSelector(&calendarState->monthSelector, mousePosScaled);
+    if (WasClosedEventEditor(&calendarState->eventEditor)) {
+        calendarState->eventEditor.active = false;
+        calendarState->eventEditor.hidden = true;
+        calendarState->eventsListWindow.active = true;
+        calendarState->eventsListWindow.hidden = false;
+    }
+    if (!calendarState->eventsListWindow.hidden && !calendarState->eventsListWindow.active) {
+        calendarState->eventEditor.active = true;
+        calendarState->eventEditor.hidden = false;
+    }
+
+    //  on event editor active
+    if (calendarState->eventEditor.active) {
+        UpdateEventEditor(&calendarState->eventEditor, mousePosScaled);
+    }
+    //  on events list active
+    else if (calendarState->eventsListWindow.active) {
+        UpdateEventsList(&calendarState->eventsListWindow, mousePosScaled);
+    }
+    //  no windows present
+    else if (calendarState->eventsListWindow.hidden && !calendarState->eventsListWindow.active && calendarState->eventEditor.hidden && !calendarState->eventEditor.active) {
+        //  Calendar
+        UpdateCalendar(&calendarState->calendar, mousePosScaled);
+        for (int i = 0; i < 6; i++) {
+            for (int j = 0; j < 7; j++) {
+                if (WasButtonPressed(&calendarState->calendar.tiles[i][j].button) && !CompareColors(&calendarState->calendar.tiles[i][j].button.normal, &calendarState->calendar.tiles[i][j].button.pressed)) {
+                    calendarState->eventsListWindow.active = true;
+                    calendarState->eventsListWindow.hidden = false;
+                    SetTitleForEventsList(&calendarState->eventsListWindow, calendarState->calendar.tiles[i][j].year, calendarState->calendar.tiles[i][j].month, calendarState->calendar.tiles[i][j].day);
+                    calendarState->eventsListWindow.nrOfEventsForToday = &calendarState->calendar.tiles[i][j].nrOfEvents;
+                    calendarState->eventsListWindow.listOfEventsForToday = *(calendarState->calendar.tiles[i][j].events);
+                }
+            }
+        }
+        //  settings button
+        UpdateButton(&calendarState->settingsButton.button, mousePosScaled);
+        if (WasButtonPressed(&calendarState->settingsButton.button)) {
+            *currentProgramState = STATE_SETTINGS;
+        }
+        //  Month selector
+        UpdateMonthSelector(&calendarState->monthSelector, mousePosScaled);
+    }
 };
 
 static void Draw(CalendarState *calendarState) {
@@ -96,6 +138,14 @@ static void Draw(CalendarState *calendarState) {
     DrawTextureButton(&calendarState->settingsButton);
     DrawTodayDisplay(&calendarState->todayDisplay);
     DrawMonthSelector(&calendarState->monthSelector);
+    //  draw Events List Window if not hidden
+    if (!calendarState->eventsListWindow.hidden) {
+        DrawEventsList(&calendarState->eventsListWindow);
+    }
+    //  draw Event Editor if not hidden
+    if (!calendarState->eventEditor.hidden) {
+        DrawEventEditor(&calendarState->eventEditor);   //  TODO:   ####################################
+    }
 }
 
 void OpenSettings(ProgramState* currentProgramState) {
@@ -142,4 +192,28 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     calendarState->monthSelector.nextMonth.button.normal = bttnTheme->normal;
     calendarState->monthSelector.nextMonth.button.highlighted = bttnTheme->highlight;
     calendarState->monthSelector.nextMonth.button.pressed = bttnTheme->pressed;
+    //  events list - colors
+    calendarState->eventsListWindow.backgroundColor = GetSingleTheme(colorTheme, "ForegroundForWindow")->clr;
+    calendarState->eventsListWindow.windowColor = GetSingleTheme(colorTheme, "WindowColor")->clr;
+    calendarState->eventsListWindow.windowOutlineColor = GetSingleTheme(colorTheme, "WindowOutlineColor")->clr;
+    calendarState->eventsListWindow.titleTextColor = GetSingleTheme(colorTheme, "WindowTitleText")->clr;
+    calendarState->eventsListWindow.textColor = GetSingleTheme(colorTheme, "WindowNormalText")->clr;
+    bttnTheme = GetButtonTheme(colorTheme, "WindowSmallButton");
+    calendarState->eventsListWindow.closeButton.button.normal = bttnTheme->normal;
+    calendarState->eventsListWindow.closeButton.button.highlighted = bttnTheme->highlight;
+    calendarState->eventsListWindow.closeButton.button.pressed = bttnTheme->pressed;
+    calendarState->eventsListWindow.addEventButton.button.normal = bttnTheme->normal;
+    calendarState->eventsListWindow.addEventButton.button.highlighted = bttnTheme->highlight;
+    calendarState->eventsListWindow.addEventButton.button.pressed = bttnTheme->pressed;
+    UseColorsForEventsList(&calendarState->eventsListWindow);
+    //  event editor - colors
+    calendarState->eventEditor.backgroundColor = GetSingleTheme(colorTheme, "ForegroundForWindow")->clr;
+    calendarState->eventEditor.windowColor = GetSingleTheme(colorTheme, "WindowColor")->clr;
+    calendarState->eventEditor.windowOutlineColor = GetSingleTheme(colorTheme, "WindowOutlineColor")->clr;
+    calendarState->eventEditor.textColor = GetSingleTheme(colorTheme, "WindowNormalText")->clr;
+    bttnTheme = GetButtonTheme(colorTheme, "WindowSmallButton");
+    calendarState->eventEditor.closeButton.button.normal = bttnTheme->normal;
+    calendarState->eventEditor.closeButton.button.highlighted = bttnTheme->highlight;
+    calendarState->eventEditor.closeButton.button.pressed = bttnTheme->pressed;
+    UseColorsForEventEditor(&calendarState->eventEditor);
 }

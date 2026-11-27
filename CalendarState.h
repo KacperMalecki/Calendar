@@ -3,6 +3,8 @@
 
 #include "Calendar.h"
 #include "ColorTheme.h"
+#include "EventEditor.h"
+#include "EventsList.h"
 #include "MonthSelector.h"
 #include "ProgramState.h"
 #include "Settings.h"
@@ -27,6 +29,8 @@ typedef struct{
     TextureButton settingsButton;
     TodayDisplay todayDisplay;
     MonthSelector monthSelector;
+    EventsList eventsListWindow;
+    EventEditor eventEditor;
 }CalendarState;
 
 void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, Event** events, int* nrOfEvents, ColorTheme* colorTheme, Font* font, char* errorMessage);

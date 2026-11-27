@@ -56,6 +56,12 @@ add_executable(Calendar WIN32
         AboutTheProgramState.c
         AboutTheProgramState.h
         MonthSelector.c
-        MonthSelector.h)
+        MonthSelector.h
+        EventsList.c
+        EventsList.h
+        EventEditor.c
+        EventEditor.h
+        EventButton.c
+        EventButton.h)
 
 target_link_libraries(Calendar PRIVATE raylib)
