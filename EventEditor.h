@@ -18,8 +18,14 @@ typedef struct {
     Color windowOutlineColor;
     Color textColor;
     bool wasClosed;
+    Event** currentEvent;   //  if equals nullptr, it means that a new event is in the making
     //  ui
     TextFieldButton closeButton;
+    TextField textDate;
+    TextFieldLocalized textDTW;
+    TextFieldLocalized textBeginning;
+    TextFieldLocalized textEnding;
+    TextFieldLocalized textName;
 }EventEditor;
 
 void InitEventEditor(EventEditor *eventEditor, LanguageTable* languageTable, Font* font);

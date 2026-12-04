@@ -1,8 +1,4 @@
 #include "ProgramState.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-
 #include "AboutTheProgramState.h"
 #include "CalendarState.h"
 #include "ColorTheme.h"
@@ -25,8 +21,8 @@ extern const char* LANG_FR_PATH;
 extern const char* LIGHT_THEME_PATH;
 extern const char* DARK_THEME_PATH;
 
-static bool LoadData(Settings *settings, Event** events, int* nrOfEvents, LanguageTable* languageTable, ColorTheme* colorTheme);    //  TODO - there will be events to load
-static bool SaveData(Settings *settings, Event** events, int* nrOfEvents);                                  //  TODO - save events
+static bool LoadData(Settings *settings, Event** events, int* nrOfEvents, LanguageTable* languageTable, ColorTheme* colorTheme);
+static bool SaveData(Settings *settings, Event** events, int* nrOfEvents);
 static void BuildWindow(Vector2 screenSize, bool fullscreen);
 
 void ProgramLoop() {
@@ -266,7 +262,7 @@ bool SaveData(Settings *settings, Event** events, int* nrOfEvents) {
 void BuildWindow(Vector2 screenSize, bool fullscreen) {
     InitWindow(screenSize.x, screenSize.y, "Calendar");
     SetWindowState(FLAG_WINDOW_RESIZABLE);
-    if (fullscreen == 1) {
+    if (fullscreen == true) {
         ToggleFullscreen();
     }
     else {

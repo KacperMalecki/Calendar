@@ -55,3 +55,24 @@ HyperlinkText
 single
 EventIndicator
 40 20 130 255
+single
+ForegroundForWindow
+0 0 0 128
+single
+WindowColor
+40 40 40 255
+single
+WindowOutlineColor
+0 0 0 255
+single
+WindowTitleText
+79 25 194 255
+single
+WindowNormalText
+230 230 230 255
+button
+WindowSmallButton
+40 40 40 255 30 30 30 255 20 20 20 255
+button
+WindowEventButton
+30 30 30 255 20 20 20 255 10 10 10 255

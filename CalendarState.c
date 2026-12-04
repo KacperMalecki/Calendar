@@ -119,6 +119,7 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
                     SetTitleForEventsList(&calendarState->eventsListWindow, calendarState->calendar.tiles[i][j].year, calendarState->calendar.tiles[i][j].month, calendarState->calendar.tiles[i][j].day);
                     calendarState->eventsListWindow.nrOfEventsForToday = &calendarState->calendar.tiles[i][j].nrOfEvents;
                     calendarState->eventsListWindow.listOfEventsForToday = *(calendarState->calendar.tiles[i][j].events);
+                    RefreshEventsList(&calendarState->eventsListWindow);
                 }
             }
         }
@@ -205,6 +206,12 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     calendarState->eventsListWindow.addEventButton.button.normal = bttnTheme->normal;
     calendarState->eventsListWindow.addEventButton.button.highlighted = bttnTheme->highlight;
     calendarState->eventsListWindow.addEventButton.button.pressed = bttnTheme->pressed;
+    bttnTheme = GetButtonTheme(colorTheme, "WindowEventButton");
+    for (int i = 0; i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
+        calendarState->eventsListWindow.eventDisplay[i].button.normal = bttnTheme->normal;
+        calendarState->eventsListWindow.eventDisplay[i].button.highlighted = bttnTheme->highlight;
+        calendarState->eventsListWindow.eventDisplay[i].button.pressed = bttnTheme->pressed;
+    }
     UseColorsForEventsList(&calendarState->eventsListWindow);
     //  event editor - colors
     calendarState->eventEditor.backgroundColor = GetSingleTheme(colorTheme, "ForegroundForWindow")->clr;

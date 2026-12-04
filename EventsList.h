@@ -37,5 +37,6 @@ void UpdateEventsList(EventsList *eventsList, Vector2 mousePosition);
 void UseColorsForEventsList(EventsList *eventsList);
 void SetTitleForEventsList(EventsList *eventsList, int year, int month, int day);
 bool WasClosedEventsList(EventsList *eventsList);
+void RefreshEventsList(EventsList *eventsList);
 
 #endif //CALENDAR_EVENTSLIST_H

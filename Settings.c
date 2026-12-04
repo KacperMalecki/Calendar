@@ -19,7 +19,7 @@ bool LoadSettings(Settings* settings, const char* filePath) {
             lang,
             fdw,
             theme);
-        settings->fullscreen = (fullscreen == 1 ? 1 : 0);
+        settings->fullscreen = (fullscreen == 1 ? true : false);
         //  language
         if (strcmp(lang, "English") == 0)       {settings->language = LANG_ENGLISH;}
         else if (strcmp(lang, "Polish") == 0)   {settings->language = LANG_POLISH;}
@@ -39,42 +39,38 @@ bool LoadSettings(Settings* settings, const char* filePath) {
 
 bool SaveSettings(Settings* settings,const char* filePath) {
     bool result = true;
-    if (!FileExists(filePath)) {
+    FILE* file = fopen(filePath, "w");
+    if (file == nullptr) {
         result = false;
     }
     else {
-        FILE* file = fopen(filePath, "w");
-        if (file == nullptr) {
-            result = false;
-        }
-        else {
-            //  window resolution
-            fprintf(file, "%d %d\n", settings->resolutionWidth, settings->resolutionHeight);
-            //  fullscreen
-            fprintf(file, "%d\n", (settings->fullscreen)?1:0);
+        //  window resolution
+        fprintf(file, "%d %d\n", settings->resolutionWidth, settings->resolutionHeight);
+        //  fullscreen
+        fprintf(file, "%d\n", (settings->fullscreen)?1:0);
 
-            char buffer[256] = "";
-            //  language
-            LanguageToString(buffer, settings->language);
-            fprintf(file, "%s\n", buffer);
-            buffer[0] = '\0';
-            //  first day of the week
-            FDWToString(buffer, settings->fdw);
-            fprintf(file, "%s\n", buffer);
-            buffer[0] = '\0';
-            //  theme
-            ThemeToString(buffer, settings->theme);
-            fprintf(file, "%s", buffer);
+        char buffer[256] = "";
+        //  language
+        LanguageToString(buffer, settings->language);
+        fprintf(file, "%s\n", buffer);
+        buffer[0] = '\0';
+        //  first day of the week
+        FDWToString(buffer, settings->fdw);
+        fprintf(file, "%s\n", buffer);
+        buffer[0] = '\0';
+        //  theme
+        ThemeToString(buffer, settings->theme);
+        fprintf(file, "%s", buffer);
 
-            fclose(file);
-        }
+        fclose(file);
     }
+
     return result;
 }
 bool GenerateSettingsFile(Settings* settings,const char* filePath) {
     //  Preparing default data for a new file
-    settings->resolutionWidth = GetMonitorWidth(0);
-    settings->resolutionHeight = GetMonitorHeight(0);
+    settings->resolutionWidth = 1;
+    settings->resolutionHeight = 1;
     settings->fullscreen = 1;
     settings->language = LANG_POLISH;
     settings->fdw = FDW_MONDAY;

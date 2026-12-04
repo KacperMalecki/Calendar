@@ -2,7 +2,7 @@
 #define CALENDAR_COLORTHEME_H
 
 #define NUMBER_OF_SINGLETHEMES 18
-#define NUMBER_OF_BUTTONTHEMES 7
+#define NUMBER_OF_BUTTONTHEMES 8
 
 #include "raylib.h"
 

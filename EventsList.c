@@ -20,11 +20,13 @@ void InitEventsList(EventsList *eventsList, LanguageTable* languageTable, Font* 
     bttn = eventsList->addEventButton.button;
     InitTextFieldButton(&eventsList->addEventButton, font, "+", 80.f, (Rectangle){700, 790, 50, 50}, bttn.normal, bttn.highlighted, bttn.pressed);
     //  event display buttons
-    /*
     for (int i = 0; i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
         bttn = eventsList->eventDisplay[i].button;
-        InitEventButton(&eventsList->eventDisplay[i], font, 20.f, 35.f, (Rectangle){680, 300 + 55 * i, 500, 50}, bttn.normal, bttn.highlighted, bttn.pressed, )
-    }*/     //  TODO:   DO IT PLEASE! IT IS SO TOUGH SOMETIMES, YOU KNOW?
+        InitEventButton(&eventsList->eventDisplay[i], font, 20.f, 35.f, (Rectangle){680, 300 + 55 * i, 500, 50}, bttn.normal, bttn.highlighted, bttn.pressed, nullptr);
+        eventsList->eventDisplay[i].beginDate.setts.color = eventsList->textColor;
+        eventsList->eventDisplay[i].endDate.setts.color = eventsList->textColor;
+        eventsList->eventDisplay[i].eventTitle.setts.color = eventsList->textColor;
+    }     //  TODO:   DO IT PLEASE! IT IS SO TOUGH SOMETIMES, YOU KNOW?
 
     eventsList->active = false;
     eventsList->hidden = true;
@@ -40,6 +42,12 @@ void DrawEventsList(EventsList *eventsList) {
         DrawTextField(&eventsList->title);
         DrawTextFieldButton(&eventsList->closeButton);
         DrawTextFieldButton(&eventsList->addEventButton);
+
+        if (eventsList->nrOfEventsForToday != nullptr) {
+            for (int i = 0; i < *eventsList->nrOfEventsForToday; i++) {
+                DrawEventButton(&eventsList->eventDisplay[i]);
+            }
+        }
     }
 }
 
@@ -56,6 +64,9 @@ void UpdateEventsList(EventsList *eventsList, Vector2 mousePosition) {
         if (WasButtonPressed(&eventsList->addEventButton.button)) {
             eventsList->active = false;
             //  TODO: there may be a need for an update of the list
+        }
+        for (int i = 0; i < *eventsList->nrOfEventsForToday && i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
+            UpdateEventButton(&eventsList->eventDisplay[i], mousePosition);
         }
     }
 
@@ -77,4 +88,11 @@ bool WasClosedEventsList(EventsList *eventsList) {
     bool result = eventsList->wasClosed;
     eventsList->wasClosed = false;
     return result;
+}
+
+void RefreshEventsList(EventsList *eventsList) {
+    for (int i = 0; i < *eventsList->nrOfEventsForToday && i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
+        eventsList->eventDisplay[i].event = &(&eventsList->listOfEventsForToday)[i];
+        SetEventInfoForEventButton(&eventsList->eventDisplay[i], eventsList->eventDisplay[i].event);
+    }
 }
