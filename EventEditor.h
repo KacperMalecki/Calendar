@@ -1,7 +1,9 @@
 #ifndef CALENDAR_EVENTEDITOR_H
 #define CALENDAR_EVENTEDITOR_H
 
+#include "DigitChanger.h"
 #include "Event.h"
+#include "InputField.h"
 #include "LanguageTable.h"
 #include "raylib.h"
 #include "TextFieldButton.h"
@@ -22,16 +24,34 @@ typedef struct {
     //  ui
     TextFieldButton closeButton;
     TextField textDate;
-    TextFieldLocalized textDTW;
-    TextFieldLocalized textBeginning;
-    TextFieldLocalized textEnding;
-    TextFieldLocalized textName;
+    char dateData[11];
+    TextFieldLocalized nameOfTheDay;
+    TextFieldLocalized nameSection;
+    InputField nameField;
+    TextFieldLocalized beginningSection;
+    DigitChanger begHourOne;
+    DigitChanger begHourTwo;
+    DigitChanger begMinOne;
+    DigitChanger begMinTwo;
+    TextFieldLocalized endSection;
+    DigitChanger endHourOne;
+    DigitChanger endHourTwo;
+    DigitChanger endMinOne;
+    DigitChanger endMinTwo;
+    TextFieldLocalized notesSection;        //  TODO:
+    InputField notesField;                  //  TODO:
+
+    TextFieldLocalizedButton mainButtons[3];
+
+    //  TODO: add and cancel buttons OR save, delete and cancel buttons (2-3 buttons)
 }EventEditor;
 
-void InitEventEditor(EventEditor *eventEditor, LanguageTable* languageTable, Font* font);
+void InitEventEditor(EventEditor *eventEditor, LanguageTable* languageTable, Font* font, Texture2D* incTxtr, Texture2D* decTxtr);
 void DrawEventEditor(EventEditor *eventEditor);
 void UpdateEventEditor(EventEditor *eventEditor, Vector2 mousePosition);
 void UseColorsForEventEditor(EventEditor *eventEditor);
 bool WasClosedEventEditor(EventEditor *eventEditor);
+void SetDateAndDayNameForEventEditor(EventEditor *eventEditor, int day, int month, int year, char* dayName);
+void FillWithEventDataEventEditor(EventEditor *eventEditor, Event** event);
 
 #endif //CALENDAR_EVENTEDITOR_H

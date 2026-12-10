@@ -72,3 +72,21 @@ GitHubLink
 GitHub link:
 CollegiumWitelonaInfo
 A university project for Collegium Witelona.
+Name
+Name
+Beginning
+Beginning
+End
+End
+Notes
+Notes
+Add
+Add
+Cancel
+Cancel
+Save
+Save
+Delete
+Delete
+NewEvent
+New event

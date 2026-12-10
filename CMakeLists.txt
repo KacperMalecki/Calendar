@@ -62,6 +62,10 @@ add_executable(Calendar WIN32
         EventEditor.c
         EventEditor.h
         EventButton.c
-        EventButton.h)
+        EventButton.h
+        InputField.c
+        InputField.h
+        DigitChanger.c
+        DigitChanger.h)
 
 target_link_libraries(Calendar PRIVATE raylib)

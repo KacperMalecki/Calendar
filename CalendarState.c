@@ -1,10 +1,14 @@
 #include "CalendarState.h"
 #include <stdio.h>
 
+#include "Date.h"
+
 extern const char* DARK_THEME_PATH;
 extern const char* SETTINGS_TEXTURE_PATH;
 extern const char* LEFT_ARROW_TEXTURE_PATH;
 extern const char* RIGHT_ARROW_TEXTURE_PATH;
+extern const char* UP_ARROW_TEXTURE_PATH;
+extern const char* DOWN_ARROW_TEXTURE_PATH;
 
 static void Update(CalendarState* calendarState, ProgramState* currentProgramState);
 static void Draw(CalendarState *calendarState);
@@ -14,8 +18,10 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme);
 void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, Event** events, int* nrOfEvents, ColorTheme* colorTheme, Font* font, char* errorMessage) {
     //  Load texture
     calendarState->settingsTxtr = LoadTexture(SETTINGS_TEXTURE_PATH);      //  TODO: error check
-    calendarState->previousMonthTxtr = LoadTexture(LEFT_ARROW_TEXTURE_PATH);  //  TODO: change texture to an arrow
-    calendarState->nextMonthTxtr = LoadTexture(RIGHT_ARROW_TEXTURE_PATH);      //  TODO: change texture to an arrow
+    calendarState->previousMonthTxtr = LoadTexture(LEFT_ARROW_TEXTURE_PATH);
+    calendarState->nextMonthTxtr = LoadTexture(RIGHT_ARROW_TEXTURE_PATH);
+    calendarState->increaseTxtr = LoadTexture(UP_ARROW_TEXTURE_PATH);
+    calendarState->decreaseTxtr = LoadTexture(DOWN_ARROW_TEXTURE_PATH);
     //  Calendar initialization
     calendarState->calendar = (Calendar){{90.f, 200.f}, {240.f, 135.f}, {8.f, 8.f}};
     calendarState->calendar.textOffsetForWeekNumbers = (Vector2){10,10};
@@ -44,7 +50,7 @@ void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTabl
     //  Events List Window
     InitEventsList(&calendarState->eventsListWindow, languageTable, font, events, calendarState->nrOfEvents);
     //  Event Editor Window
-    InitEventEditor(&calendarState->eventEditor, languageTable, font);
+    InitEventEditor(&calendarState->eventEditor, languageTable, font, &calendarState->increaseTxtr, &calendarState->decreaseTxtr);
 }
 
 void RunCalendarState(CalendarState* calendarState, ProgramState* currentProgramState) {
@@ -69,6 +75,8 @@ void UnloadCalendarState(CalendarState* calendarState) {
     UnloadTexture(calendarState->settingsTxtr);
     UnloadTexture(calendarState->previousMonthTxtr);
     UnloadTexture(calendarState->nextMonthTxtr);
+    UnloadTexture(calendarState->increaseTxtr);
+    UnloadTexture(calendarState->decreaseTxtr);
 }
 
 static void Update(CalendarState* calendarState, ProgramState* currentProgramState) {
@@ -78,22 +86,25 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
 
     //  UPDATE
     //  Fullscreen hotkey
-    if (IsKeyReleased(KEY_SPACE)) {
+    if (IsKeyReleased(KEY_F1)) {
         ToggleFullscreen();
         if (!IsWindowFullscreen()) {
             MaximizeWindow();
         }
     }
+    //  activate Event List
     if (WasClosedEventsList(&calendarState->eventsListWindow)) {
         calendarState->eventsListWindow.active = false;
         calendarState->eventsListWindow.hidden = true;
     }
+    //  deactivate Event Editor
     if (WasClosedEventEditor(&calendarState->eventEditor)) {
         calendarState->eventEditor.active = false;
         calendarState->eventEditor.hidden = true;
         calendarState->eventsListWindow.active = true;
         calendarState->eventsListWindow.hidden = false;
     }
+    //  activate Event Editor
     if (!calendarState->eventsListWindow.hidden && !calendarState->eventsListWindow.active) {
         calendarState->eventEditor.active = true;
         calendarState->eventEditor.hidden = false;
@@ -106,6 +117,16 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
     //  on events list active
     else if (calendarState->eventsListWindow.active) {
         UpdateEventsList(&calendarState->eventsListWindow, mousePosScaled);
+        for (int i = 0; i < *calendarState->eventsListWindow.nrOfEventsForToday; i++) {
+            if (WasButtonPressed(&calendarState->eventsListWindow.eventDisplay[i].button)) {
+                calendarState->eventsListWindow.active = false;
+                FillWithEventDataEventEditor(&calendarState->eventEditor, calendarState->eventsListWindow.eventDisplay[i].event);
+            }
+        }
+        if (WasButtonPressed(&calendarState->eventsListWindow.addEventButton.button)) {
+            calendarState->eventsListWindow.active = false;
+            FillWithEventDataEventEditor(&calendarState->eventEditor, nullptr);
+        }
     }
     //  no windows present
     else if (calendarState->eventsListWindow.hidden && !calendarState->eventsListWindow.active && calendarState->eventEditor.hidden && !calendarState->eventEditor.active) {
@@ -120,6 +141,15 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
                     calendarState->eventsListWindow.nrOfEventsForToday = &calendarState->calendar.tiles[i][j].nrOfEvents;
                     calendarState->eventsListWindow.listOfEventsForToday = *(calendarState->calendar.tiles[i][j].events);
                     RefreshEventsList(&calendarState->eventsListWindow);
+                    //  event editor preparation
+                    time_t t = time(nullptr);
+                    struct tm *localTime = localtime(&t);
+                    localTime->tm_year = calendarState->calendar.tiles[i][j].year - 1900;
+                    localTime->tm_mon = calendarState->calendar.tiles[i][j].month - 1;
+                    localTime->tm_mday = calendarState->calendar.tiles[i][j].day;
+                    mktime(localTime);
+                    int wday = localTime->tm_wday == 0 ? 7: localTime->tm_wday;
+                    SetDateAndDayNameForEventEditor(&calendarState->eventEditor, calendarState->calendar.tiles[i][j].day, calendarState->calendar.tiles[i][j].month, calendarState->calendar.tiles[i][j].year, DayOfTheWeekToString(wday));
                 }
             }
         }
@@ -171,9 +201,7 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     SetTextColorsForCalendar(&calendarState->calendar, GetSingleTheme(colorTheme, "TitleText")->clr, GetSingleTheme(colorTheme, "DefaultButtonText")->clr);
     //  settings button - colors
     bttnTheme = GetButtonTheme(colorTheme, "SettingsButton");
-    calendarState->settingsButton.button.normal = bttnTheme->normal;
-    calendarState->settingsButton.button.highlighted = bttnTheme->highlight;
-    calendarState->settingsButton.button.pressed = bttnTheme->pressed;
+    SetColorsForButton(&calendarState->settingsButton.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
     //  background color
     snglTheme = GetSingleTheme(colorTheme, "BackgroundCal");
     calendarState->backgroundColor = snglTheme->clr;
@@ -187,12 +215,8 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     snglTheme = GetSingleTheme(colorTheme, "TitleText");
     calendarState->monthSelector.yearDisplay.setts.color = snglTheme->clr;
     calendarState->monthSelector.monthDisplay.setts.color = snglTheme->clr;
-    calendarState->monthSelector.previousMonth.button.normal = bttnTheme->normal;
-    calendarState->monthSelector.previousMonth.button.highlighted = bttnTheme->highlight;
-    calendarState->monthSelector.previousMonth.button.pressed = bttnTheme->pressed;
-    calendarState->monthSelector.nextMonth.button.normal = bttnTheme->normal;
-    calendarState->monthSelector.nextMonth.button.highlighted = bttnTheme->highlight;
-    calendarState->monthSelector.nextMonth.button.pressed = bttnTheme->pressed;
+    SetColorsForButton(&calendarState->monthSelector.previousMonth.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->monthSelector.nextMonth.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
     //  events list - colors
     calendarState->eventsListWindow.backgroundColor = GetSingleTheme(colorTheme, "ForegroundForWindow")->clr;
     calendarState->eventsListWindow.windowColor = GetSingleTheme(colorTheme, "WindowColor")->clr;
@@ -200,17 +224,11 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     calendarState->eventsListWindow.titleTextColor = GetSingleTheme(colorTheme, "WindowTitleText")->clr;
     calendarState->eventsListWindow.textColor = GetSingleTheme(colorTheme, "WindowNormalText")->clr;
     bttnTheme = GetButtonTheme(colorTheme, "WindowSmallButton");
-    calendarState->eventsListWindow.closeButton.button.normal = bttnTheme->normal;
-    calendarState->eventsListWindow.closeButton.button.highlighted = bttnTheme->highlight;
-    calendarState->eventsListWindow.closeButton.button.pressed = bttnTheme->pressed;
-    calendarState->eventsListWindow.addEventButton.button.normal = bttnTheme->normal;
-    calendarState->eventsListWindow.addEventButton.button.highlighted = bttnTheme->highlight;
-    calendarState->eventsListWindow.addEventButton.button.pressed = bttnTheme->pressed;
+    SetColorsForButton(&calendarState->eventsListWindow.closeButton.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventsListWindow.addEventButton.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
     bttnTheme = GetButtonTheme(colorTheme, "WindowEventButton");
     for (int i = 0; i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
-        calendarState->eventsListWindow.eventDisplay[i].button.normal = bttnTheme->normal;
-        calendarState->eventsListWindow.eventDisplay[i].button.highlighted = bttnTheme->highlight;
-        calendarState->eventsListWindow.eventDisplay[i].button.pressed = bttnTheme->pressed;
+        SetColorsForButton(&calendarState->eventsListWindow.eventDisplay[i].button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
     }
     UseColorsForEventsList(&calendarState->eventsListWindow);
     //  event editor - colors
@@ -219,8 +237,26 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     calendarState->eventEditor.windowOutlineColor = GetSingleTheme(colorTheme, "WindowOutlineColor")->clr;
     calendarState->eventEditor.textColor = GetSingleTheme(colorTheme, "WindowNormalText")->clr;
     bttnTheme = GetButtonTheme(colorTheme, "WindowSmallButton");
-    calendarState->eventEditor.closeButton.button.normal = bttnTheme->normal;
-    calendarState->eventEditor.closeButton.button.highlighted = bttnTheme->highlight;
-    calendarState->eventEditor.closeButton.button.pressed = bttnTheme->pressed;
+    SetColorsForButton(&calendarState->eventEditor.closeButton.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    bttnTheme = GetButtonTheme(colorTheme, "WindowEventButton");
+    SetColorsForButton(&calendarState->eventEditor.nameField.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    bttnTheme = GetButtonTheme(colorTheme, "SettingsButton");
+    SetColorsForButton(&calendarState->eventEditor.begHourOne.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.begHourOne.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.begHourTwo.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.begHourTwo.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.begMinOne.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.begMinOne.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.begMinTwo.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.begMinTwo.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endHourOne.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endHourOne.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endHourTwo.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endHourTwo.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endMinOne.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endMinOne.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endMinTwo.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    SetColorsForButton(&calendarState->eventEditor.endMinTwo.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+
     UseColorsForEventEditor(&calendarState->eventEditor);
 }

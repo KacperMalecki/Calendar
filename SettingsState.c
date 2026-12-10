@@ -98,7 +98,7 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
     Vector2 mousePosScaled;
     ScaleMousePosition(&mousePosScaled);
     //  Events / Input
-    if (IsKeyReleased(KEY_SPACE)) {
+    if (IsKeyReleased(KEY_F1)) {
         ToggleFullscreen();
         if (!IsWindowFullscreen()) {
             MaximizeWindow();

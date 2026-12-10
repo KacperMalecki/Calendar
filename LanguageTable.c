@@ -52,7 +52,16 @@ void InitLanguageTable(LanguageTable* languageTable) {
     InitLanguageUnit(&languageTable->languageUnits[34], "RaylibInfo", "NULL");
     InitLanguageUnit(&languageTable->languageUnits[35], "GitHubLink", "NULL");
     InitLanguageUnit(&languageTable->languageUnits[36], "CollegiumWitelonaInfo", "NULL");
-    //
+    //  event editor
+    InitLanguageUnit(&languageTable->languageUnits[37], "Name", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[38], "Beginning", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[39], "End", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[40], "Notes", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[41], "Add", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[42], "Cancel", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[43], "Save", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[44], "Delete", "NULL");
+    InitLanguageUnit(&languageTable->languageUnits[45], "NewEvent", "NULL");
 }
 
 LanguageUnit* GetLanguageUnit(LanguageTable* languageTable, const char* key) {

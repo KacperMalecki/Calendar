@@ -85,3 +85,9 @@ void ReloadButtonColor(Button *button) {
         button->currentClr = button->pressed;
     }
 }
+
+void SetColorsForButton(Button *button, Color normal, Color highlighted, Color pressed) {
+    button->normal = normal;
+    button->highlighted = highlighted;
+    button->pressed = pressed;
+}

@@ -26,7 +26,7 @@ void InitEventsList(EventsList *eventsList, LanguageTable* languageTable, Font* 
         eventsList->eventDisplay[i].beginDate.setts.color = eventsList->textColor;
         eventsList->eventDisplay[i].endDate.setts.color = eventsList->textColor;
         eventsList->eventDisplay[i].eventTitle.setts.color = eventsList->textColor;
-    }     //  TODO:   DO IT PLEASE! IT IS SO TOUGH SOMETIMES, YOU KNOW?
+    }
 
     eventsList->active = false;
     eventsList->hidden = true;
@@ -61,10 +61,10 @@ void UpdateEventsList(EventsList *eventsList, Vector2 mousePosition) {
             eventsList->active = false;
             eventsList->wasClosed = true;
         }
-        if (WasButtonPressed(&eventsList->addEventButton.button)) {
+        /*if (WasButtonPressed(&eventsList->addEventButton.button)) {
             eventsList->active = false;
             //  TODO: there may be a need for an update of the list
-        }
+        }*/
         for (int i = 0; i < *eventsList->nrOfEventsForToday && i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
             UpdateEventButton(&eventsList->eventDisplay[i], mousePosition);
         }

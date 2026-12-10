@@ -72,3 +72,21 @@ GitHubLink
 Link do GitHub'a:
 CollegiumWitelonaInfo
 Projekt na studia dla uczelni Collegium Witelona.
+Name
+Nazwa
+Beginning
+Początek
+End
+Koniec
+Notes
+Notatki
+Add
+Dodaj
+Cancel
+Anuluj
+Save
+Zapisz
+Delete
+Usuń
+NewEvent
+Nowe wydarzenie

@@ -23,6 +23,8 @@ typedef struct{
     Texture2D settingsTxtr;
     Texture2D previousMonthTxtr;
     Texture2D nextMonthTxtr;
+    Texture2D decreaseTxtr;
+    Texture2D increaseTxtr;
     //  ui data
     Color backgroundColor;
     Calendar calendar;

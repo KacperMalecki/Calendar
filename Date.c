@@ -23,10 +23,7 @@ int GetFromSpecificDay(DateType type, time_t time) {
         case DATE_WEEK_NR:
             //      TODO
             char buffer[3];
-            // %V gives ISO 8601 week number (01-53)
             strftime(buffer, sizeof(buffer), "%V", localTime);
-            printf("%s", buffer);
-            fflush(stdout);
             value = (int)buffer[0];
             break;
         case DATE_DAY_NR: value = (localTime->tm_wday == 0)?7:localTime->tm_wday; break;
