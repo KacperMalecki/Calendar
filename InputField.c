@@ -90,8 +90,33 @@ void UpdateInputField(InputField* inputField, Vector2 mousePos) {
                         }
                     }
                 }
-                else if (keyValue >= '0' && keyValue <= '1' && smallSize) {
-
+                else if (keyValue >= '0' && keyValue <= '9' && !smallSize) {
+                    switch (keyValue) {
+                        case '0':   keyValue = ')'; break;
+                        case '1':   keyValue = '!'; break;
+                        case '2':   keyValue = '@'; break;
+                        case '3':   keyValue = '#'; break;
+                        case '4':   keyValue = '$'; break;
+                        case '5':   keyValue = '%'; break;
+                        case '6':   keyValue = '^'; break;
+                        case '7':   keyValue = '&'; break;
+                        case '8':   keyValue = '*'; break;
+                        case '9':   keyValue = '('; break;
+                    }
+                }
+                else if (!smallSize) {
+                    switch (keyValue) {
+                        case '-':   keyValue = '_'; break;
+                        case '=':   keyValue = '+'; break;
+                        case '[':   keyValue = '{'; break;
+                        case ']':   keyValue = '}'; break;
+                        case '\\':   keyValue = '|'; break;
+                        case ';':   keyValue = ':'; break;
+                        case '\'':   keyValue = '"'; break;
+                        case ',':   keyValue = '<'; break;
+                        case '.':   keyValue = '>'; break;
+                        case '/':   keyValue = '?'; break;
+                    }
                 }
                 WriteCharacter(inputField, keyValue);
             }
