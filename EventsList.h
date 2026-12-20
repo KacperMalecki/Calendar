@@ -23,6 +23,7 @@ typedef struct {
     Color textColor;
     char titleText[64];
     bool wasClosed;
+    int dayNr;
     //  ui
     TextField title;
     TextFieldButton closeButton;

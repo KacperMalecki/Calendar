@@ -21,7 +21,6 @@ void InitCalendar(Calendar *calendar, LanguageTable *languageTable, Font* font, 
 
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 7; j++) {
-            //InitButton(&(calendar->tiles[i][j].button), (Rectangle){},
             InitTile(&calendar->tiles[i][j], (Rectangle){calPos.x + (float)j * tileSize.x + (float)j *spacing.x,
             calPos.y + (float)i * tileSize.y + (float)i *spacing.y,
             tileSize.x, tileSize.y}, calendar->normalDayClr, calendar->highlightedDayClr, calendar->pressedDayClr, font, "??.");
@@ -186,7 +185,6 @@ static void FillDayNumbers(Calendar *calendar, int year, int month) {
 }
 
 static void LoadEventsIntoCalendar(Calendar* calendar, int year, int month) {
-    //  TODO:
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 7; j++) {
             calendar->tiles[i][j].nrOfEvents = 0;

@@ -12,12 +12,12 @@ typedef struct {
     TextField eventTitle;
     char eventTitleText[64];
     Button button;
-    Event** event;
+    Event* event;
 }EventButton;
 
-void InitEventButton(EventButton* eventButton, Font* font, float textSize, float titleSize, Rectangle sizePos, Color normal, Color highlighted, Color pressed, Event** event);
+void InitEventButton(EventButton* eventButton, Font* font, float textSize, float titleSize, Rectangle sizePos, Color normal, Color highlighted, Color pressed, Event* event);
 void DrawEventButton(EventButton* eventButton);
 void UpdateEventButton(EventButton* eventButton, Vector2 mousePosition);
-void SetEventInfoForEventButton(EventButton* eventButton, Event** event);
+void SetEventInfoForEventButton(EventButton* eventButton, Event* event);
 
 #endif //CALENDAR_EVENTBUTTON_H

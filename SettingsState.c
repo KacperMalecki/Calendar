@@ -93,7 +93,6 @@ void UnloadSettingsState(SettingsState* settingsState) {
 }
 
 static void Update(SettingsState* settingsState, ProgramState* currentProgramState) {
-    //  TODO:
     //  scaling mouse position
     Vector2 mousePosScaled;
     ScaleMousePosition(&mousePosScaled);
@@ -144,42 +143,31 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
     //  fdw Saturday button
     UpdateButton(&settingsState->fdwSaturdaybutton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->fdwSaturdaybutton.button)) {
-        //  TODO: change fdw to FDW_SATURDAY
         settingsState->settings->fdw = FDW_SATURDAY;
     }
     //  fdw Sunday button
     UpdateButton(&settingsState->fdwSundaybutton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->fdwSundaybutton.button)) {
-        //  TODO: change fdw to FDW_SUNDAY
         settingsState->settings->fdw = FDW_SUNDAY;
     }
     //  fdw Monday button
     UpdateButton(&settingsState->fdwMondaybutton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->fdwMondaybutton.button)) {
-        //  TODO: change fdw to FDW_MONDAY
         settingsState->settings->fdw = FDW_MONDAY;
     }
     //  light theme button
     UpdateButton(&settingsState->themeLightButton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->themeLightButton.button) && settingsState->settings->theme != THEME_LIGHT) {
-        //  TODO: change color theme to THEME_LIGHT
         settingsState->settings->theme = THEME_LIGHT;
         LoadColorTheme(settingsState->colorTheme, LIGHT_THEME_PATH);
         UseColorTheme(settingsState, settingsState->colorTheme);
-        //
-        //
-        //
     }
     //  dark theme button
     UpdateButton(&settingsState->themeDarkButton.button, mousePosScaled);
     if (WasButtonPressed(&settingsState->themeDarkButton.button) && settingsState->settings->theme != THEME_DARK) {
-        //  TODO: change fdw to FDW_MONDAY
         settingsState->settings->theme = THEME_DARK;
         LoadColorTheme(settingsState->colorTheme, DARK_THEME_PATH);
         UseColorTheme(settingsState, settingsState->colorTheme);
-        //
-        //
-        //
     }
     //  quit button
     UpdateButton(&settingsState->quitButton.button, mousePosScaled);
@@ -194,7 +182,6 @@ static void Update(SettingsState* settingsState, ProgramState* currentProgramSta
 }
 
 static void Draw(SettingsState *settingsState) {
-    //  TODO:
     ClearBackground(settingsState->backgroundColor);                    //  background
     DrawTextFieldLocalized(&settingsState->calendarTitle);              //  title text
     DrawTextureButton(&settingsState->goBackButton);                    //  back button

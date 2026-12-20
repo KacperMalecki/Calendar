@@ -1,15 +1,17 @@
-3
+4
 2026 11 4 10 15 2026 11 4 11 0
 Wizyta u lekarza
-3
-Pierwsza wizyta
-Dr Kowalski
-200zł
+1
+Dr Kowalski - 200PLN
 2026 11 12 18 0 2026 11 12 21 15
-Wyjście na kawę :]
-0
+Kawka :]
+1
+[...]
 2026 12 12 18 0 2026 12 12 21 15
 heeee?
-2
+1
 CoOo?
-halu?>
+2026 12 12 22 10 2026 12 12 22 25
+heeeehii?
+1
+CoOo?

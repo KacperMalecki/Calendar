@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "Utilities.h"
 
-int GetCurrentYear() {              //  IS IT NEEDED?????????????
+int GetCurrentYear() {
     time_t today = time(nullptr);
     struct tm *localTime = localtime(&today);
     int currentYear;
@@ -21,7 +21,6 @@ int GetFromSpecificDay(DateType type, time_t time) {
         case DATE_MONTH: value = localTime->tm_mon + 1; break;
         case DATE_DAY: value = localTime->tm_mday; break;
         case DATE_WEEK_NR:
-            //      TODO
             char buffer[3];
             strftime(buffer, sizeof(buffer), "%V", localTime);
             value = (int)buffer[0];

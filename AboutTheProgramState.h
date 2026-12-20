@@ -34,9 +34,6 @@ typedef struct{
     TextFieldButton githubLinkButton;
     TextFieldLocalized raylibInfo;                  //  raylib section
     TextFieldLocalized collegiumWitelonaInfo;       //  Collegium Witelona section
-
-    //
-    //  TODO:
 }AboutTheProgramState;
 
 void InitAboutTheProgramState(AboutTheProgramState* aboutTheProgramState, LanguageTable* languageTable, Settings* settings, ColorTheme* colorTheme, Font* font, char* errorMessage);

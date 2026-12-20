@@ -6,6 +6,8 @@
 
 #include "raylib.h"
 
+//static void CopyEventData(Event *source, Event *destination);
+
 bool LoadEvents(Event** events, const char* pathName, int* nrOfEvents) {
     bool result = true;
     if (pathName == nullptr) {
@@ -95,12 +97,17 @@ bool AddEvent(Event eventToAdd, Event** eventsArray, int* nrOfEvents) {
         if (*eventsArray == nullptr) {
             *eventsArray = malloc(*nrOfEvents * sizeof(Event));
         }
-        (*eventsArray)[0] = eventToAdd;
+        //(*eventsArray)[0] = eventToAdd;
+        (*eventsArray)[*nrOfEvents - 1] = eventToAdd;
+        (*eventsArray)[*nrOfEvents - 1].name = malloc((strlen(eventToAdd.name) + 1) * sizeof(eventToAdd.name[0]));
+        strcpy((*eventsArray)[*nrOfEvents - 1].name, eventToAdd.name);
     }
     else {
         *nrOfEvents += 1;
         *eventsArray = realloc(*eventsArray, *nrOfEvents * sizeof(Event));
         (*eventsArray)[*nrOfEvents - 1] = eventToAdd;
+        (*eventsArray)[*nrOfEvents - 1].name = malloc((strlen(eventToAdd.name) + 1) * sizeof(eventToAdd.name[0]));
+        strcpy((*eventsArray)[*nrOfEvents - 1].name, eventToAdd.name);
         //  sort events
         if (*nrOfEvents > 1) {
             qsort(*eventsArray, *nrOfEvents, sizeof(Event), CompareEvents);
@@ -120,7 +127,7 @@ bool RemoveEvent(Event* eventToRemove, Event** eventsArray, int* nrOfEvents) {
         }
     }
     if (result) {
-        nrOfEvents -= 1;
+        *nrOfEvents -= 1;
         if (*nrOfEvents == 0) {
             free(*eventsArray);
             *eventsArray = nullptr;
@@ -170,3 +177,24 @@ int CompareEvents(const void *a, const void *b) {
         return 1;
     return 0;
 }
+
+/*static void CopyEventData(Event *source, Event *destination) {
+    destination->beginYear = source->beginYear;
+    destination->beginMonth = source->beginMonth;
+    destination->beginDay = source->beginDay;
+    destination->beginHour = source->beginHour;
+    destination->beginMinute = source->beginMinute;
+    destination->endYear = source->endYear;
+    destination->endMonth = source->endMonth;
+    destination->endDay = source->endDay;
+    destination->endHour = source->endHour;
+    destination->endMinute = source->endMinute;
+
+    destination->name = malloc((strlen(source->name) + 1) * sizeof(source->name[0]));
+    strcpy(destination->name, source->name);
+
+    destination->textLinesOfDescription = source->textLinesOfDescription;
+
+    destination->description = malloc((strlen(source->description) + 1) * sizeof(source->description[0]));
+    strcpy(destination->description, source->description);
+}*/

@@ -45,10 +45,6 @@ void ProgramLoop() {
 
     //  Load events
     LoadEvents(&events, EVENTS_PATH, &nrOfEvents);
-    /*
-     *  TODO
-     *
-     */
 
     //  Window initialization
     BuildWindow((Vector2){(float)settings.resolutionWidth, (float)settings.resolutionHeight}, settings.fullscreen);

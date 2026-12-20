@@ -19,7 +19,9 @@ typedef struct {
     Color windowColor;
     Color windowOutlineColor;
     Color textColor;
-    bool wasClosed;
+    bool wasClosed;         //  FLAG
+    bool deleteEvent;       //  FLAG
+    bool saveEvent;         //  FLAG
     Event** currentEvent;   //  if equals nullptr, it means that a new event is in the making
     //  ui
     TextFieldButton closeButton;
@@ -38,12 +40,11 @@ typedef struct {
     DigitChanger endHourTwo;
     DigitChanger endMinOne;
     DigitChanger endMinTwo;
-    TextFieldLocalized notesSection;        //  TODO:
-    InputField notesField;                  //  TODO:
+    TextFieldLocalized notesSection;
+    InputField notesField;
 
     TextFieldLocalizedButton mainButtons[3];
-
-    //  TODO: add and cancel buttons OR save, delete and cancel buttons (2-3 buttons)
+    int activeMainButtons;
 }EventEditor;
 
 void InitEventEditor(EventEditor *eventEditor, LanguageTable* languageTable, Font* font, Texture2D* incTxtr, Texture2D* decTxtr);
@@ -51,7 +52,10 @@ void DrawEventEditor(EventEditor *eventEditor);
 void UpdateEventEditor(EventEditor *eventEditor, Vector2 mousePosition);
 void UseColorsForEventEditor(EventEditor *eventEditor);
 bool WasClosedEventEditor(EventEditor *eventEditor);
+bool IsThereEventToDeleteFromEventEditor(EventEditor *eventEditor);
+bool IsThereEventToAddOrSaveFromEventEditor(EventEditor *eventEditor);
 void SetDateAndDayNameForEventEditor(EventEditor *eventEditor, int day, int month, int year, char* dayName);
 void FillWithEventDataEventEditor(EventEditor *eventEditor, Event** event);
+Event RetrieveEventDataFromEventEditor(EventEditor *eventEditor);
 
 #endif //CALENDAR_EVENTEDITOR_H

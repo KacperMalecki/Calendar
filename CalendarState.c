@@ -1,5 +1,6 @@
 #include "CalendarState.h"
-#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "Date.h"
 
@@ -14,6 +15,8 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
 static void Draw(CalendarState *calendarState);
 void OpenSettings(ProgramState* currentProgramState);
 static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme);
+static void TryToDeleteEvent(CalendarState* calendarState);
+static void TryToAddSaveEvent(CalendarState* calendarState);
 
 void InitCalendarState(CalendarState* calendarState, LanguageTable* languageTable, Settings* settings, Event** events, int* nrOfEvents, ColorTheme* colorTheme, Font* font, char* errorMessage) {
     //  Load texture
@@ -92,6 +95,10 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
             MaximizeWindow();
         }
     }
+    //  check potential changes to events list
+    TryToDeleteEvent(calendarState);
+    TryToAddSaveEvent(calendarState);
+
     //  activate Event List
     if (WasClosedEventsList(&calendarState->eventsListWindow)) {
         calendarState->eventsListWindow.active = false;
@@ -120,7 +127,7 @@ static void Update(CalendarState* calendarState, ProgramState* currentProgramSta
         for (int i = 0; i < *calendarState->eventsListWindow.nrOfEventsForToday; i++) {
             if (WasButtonPressed(&calendarState->eventsListWindow.eventDisplay[i].button)) {
                 calendarState->eventsListWindow.active = false;
-                FillWithEventDataEventEditor(&calendarState->eventEditor, calendarState->eventsListWindow.eventDisplay[i].event);
+                FillWithEventDataEventEditor(&calendarState->eventEditor, &calendarState->eventsListWindow.eventDisplay[i].event);
             }
         }
         if (WasButtonPressed(&calendarState->eventsListWindow.addEventButton.button)) {
@@ -175,7 +182,7 @@ static void Draw(CalendarState *calendarState) {
     }
     //  draw Event Editor if not hidden
     if (!calendarState->eventEditor.hidden) {
-        DrawEventEditor(&calendarState->eventEditor);   //  TODO:   ####################################
+        DrawEventEditor(&calendarState->eventEditor);
     }
 }
 
@@ -257,6 +264,81 @@ static void UseColorTheme(CalendarState* calendarState, ColorTheme* colorTheme) 
     SetColorsForButton(&calendarState->eventEditor.endMinOne.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
     SetColorsForButton(&calendarState->eventEditor.endMinTwo.increaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
     SetColorsForButton(&calendarState->eventEditor.endMinTwo.decreaseValue.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    bttnTheme = GetButtonTheme(colorTheme, "WindowEventButton");
+    SetColorsForButton(&calendarState->eventEditor.notesField.button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    for (int i = 0; i < 3; i++) {
+        SetColorsForButton(&calendarState->eventEditor.mainButtons[i].button, bttnTheme->normal, bttnTheme->highlight, bttnTheme->pressed);
+    }
 
     UseColorsForEventEditor(&calendarState->eventEditor);
+}
+
+static void TryToDeleteEvent(CalendarState* calendarState) {
+    if (IsThereEventToDeleteFromEventEditor(&calendarState->eventEditor)) {
+        RemoveEvent(*calendarState->eventEditor.currentEvent,calendarState->events, calendarState->nrOfEvents);
+        SetMonthForCalendar(&calendarState->calendar, calendarState->monthSelector.currentYear, calendarState->monthSelector.currentMonth);
+    }
+}
+
+static void TryToAddSaveEvent(CalendarState* calendarState) {
+    if (IsThereEventToAddOrSaveFromEventEditor(&calendarState->eventEditor)) {
+        //  add event
+        if (calendarState->eventEditor.currentEvent == nullptr) {
+            AddEvent(RetrieveEventDataFromEventEditor(&calendarState->eventEditor), calendarState->events, calendarState->nrOfEvents);
+
+            for (int i = 0; i < 6; i++) {
+                for (int j = 0; j < 7; j++) {
+                    if (calendarState->calendar.tiles[i][j].day == calendarState->eventsListWindow.dayNr) {
+                        calendarState->calendar.tiles[i][j].nrOfEvents = calendarState->calendar.tiles[i][j].nrOfEvents + 1;
+
+                        for (int k = 0, m = 0; k < *calendarState->nrOfEvents && m < *calendarState->nrOfEvents; k++) {
+                            if ((*calendarState->events)[k].beginYear == calendarState->calendar.tiles[i][j].year &&
+                                (*calendarState->events)[k].beginMonth == calendarState->calendar.tiles[i][j].month &&
+                                (*calendarState->events)[k].beginDay == calendarState->calendar.tiles[i][j].day ) {
+                                calendarState->calendar.tiles[i][j].events[m] = &(*calendarState->events)[k];
+                                m++;
+                            }
+                        }
+
+                        SetTitleForEventsList(&calendarState->eventsListWindow, calendarState->calendar.tiles[i][j].year, calendarState->calendar.tiles[i][j].month, calendarState->calendar.tiles[i][j].day);
+                        calendarState->eventsListWindow.nrOfEventsForToday = &calendarState->calendar.tiles[i][j].nrOfEvents;
+                        calendarState->eventsListWindow.listOfEventsForToday = *(calendarState->calendar.tiles[i][j].events);
+
+                        SetMonthForCalendar(&calendarState->calendar, calendarState->monthSelector.currentYear, calendarState->monthSelector.currentMonth);
+
+                        RefreshEventsList(&calendarState->eventsListWindow);
+                        i = 10;
+                        j = 10;
+                    }
+                }
+            }
+        }
+        //  modify event
+        else {
+            Event data = RetrieveEventDataFromEventEditor(&calendarState->eventEditor);
+            (**calendarState->eventEditor.currentEvent).beginYear = data.beginYear;
+            (**calendarState->eventEditor.currentEvent).beginMonth = data.beginMonth;
+            (**calendarState->eventEditor.currentEvent).beginDay = data.beginDay;
+            (**calendarState->eventEditor.currentEvent).beginHour = data.beginHour;
+            (**calendarState->eventEditor.currentEvent).beginMinute = data.beginMinute;
+            (**calendarState->eventEditor.currentEvent).endYear = data.endYear;
+            (**calendarState->eventEditor.currentEvent).endMonth = data.endMonth;
+            (**calendarState->eventEditor.currentEvent).endDay = data.endDay;
+            (**calendarState->eventEditor.currentEvent).endHour = data.endHour;
+            (**calendarState->eventEditor.currentEvent).endMinute = data.endMinute;
+
+            free((**calendarState->eventEditor.currentEvent).name);
+            (**calendarState->eventEditor.currentEvent).name = malloc((strlen(data.name) + 1) * sizeof(data.name[0]));
+            strcpy((**calendarState->eventEditor.currentEvent).name, data.name);
+
+            (**calendarState->eventEditor.currentEvent).textLinesOfDescription = data.textLinesOfDescription;
+
+            free((**calendarState->eventEditor.currentEvent).description);
+            (**calendarState->eventEditor.currentEvent).description = malloc((strlen(data.description) + 1) * sizeof(data.description[0]));
+            strcpy((**calendarState->eventEditor.currentEvent).description, data.description);
+
+            SetMonthForCalendar(&calendarState->calendar, calendarState->monthSelector.currentYear, calendarState->monthSelector.currentMonth);
+            RefreshEventsList(&calendarState->eventsListWindow);
+        }
+    }
 }

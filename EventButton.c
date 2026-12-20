@@ -2,12 +2,12 @@
 
 #include <stdio.h>
 
-void InitEventButton(EventButton* eventButton, Font* font, float textSize, float titleSize, Rectangle sizePos, Color normal, Color highlighted, Color pressed, Event** event) {
+void InitEventButton(EventButton* eventButton, Font* font, float textSize, float titleSize, Rectangle sizePos, Color normal, Color highlighted, Color pressed, Event* event) {
     eventButton->beginDateText[0] = '\0';
     eventButton->endDateText[0] = '\0';
     eventButton->eventTitleText[0] = '\0';
     //  event
-    eventButton->event =  event;
+    eventButton->event = event;
     //  text fields
     InitTextField(&eventButton->beginDate, font, "???");
     SetDimensionsForTextField(&eventButton->beginDate.setts, (Vector2){sizePos.x + sizePos.width * 0.05f, sizePos.y + sizePos.height * 0.1f}, textSize, TEXT_TOPLEFT);
@@ -33,7 +33,7 @@ void UpdateEventButton(EventButton* eventButton, Vector2 mousePosition) {
     UpdateButton(&eventButton->button, mousePosition);
 }
 
-void SetEventInfoForEventButton(EventButton* eventButton, Event** event) {
+void SetEventInfoForEventButton(EventButton* eventButton, Event* event) {
     eventButton->event = event;
     if (event == nullptr) {
         eventButton->beginDateText[0] = '\0';
@@ -41,21 +41,21 @@ void SetEventInfoForEventButton(EventButton* eventButton, Event** event) {
         eventButton->eventTitleText[0] = '\0';
     }
     else {
-        eventButton->beginDateText[0] = (char)('0' + (*event)->beginHour/10);
-        eventButton->beginDateText[1] = (char)('0' + (*event)->beginHour%10);
+        eventButton->beginDateText[0] = (char)('0' + event->beginHour/10);
+        eventButton->beginDateText[1] = (char)('0' + event->beginHour%10);
         eventButton->beginDateText[2] = ':';
-        eventButton->beginDateText[3] = (char)('0' + (*event)->beginMinute/10);
-        eventButton->beginDateText[4] = (char)('0' + (*event)->beginMinute%10);
+        eventButton->beginDateText[3] = (char)('0' + event->beginMinute/10);
+        eventButton->beginDateText[4] = (char)('0' + event->beginMinute%10);
         eventButton->beginDateText[5] = '\0';
 
-        eventButton->endDateText[0] = (char)('0' + (*event)->endHour/10);
-        eventButton->endDateText[1] = (char)('0' + (*event)->endHour%10);
+        eventButton->endDateText[0] = (char)('0' + event->endHour/10);
+        eventButton->endDateText[1] = (char)('0' + event->endHour%10);
         eventButton->endDateText[2] = ':';
-        eventButton->endDateText[3] = (char)('0' + (*event)->endMinute/10);
-        eventButton->endDateText[4] = (char)('0' + (*event)->endMinute%10);
+        eventButton->endDateText[3] = (char)('0' + event->endMinute/10);
+        eventButton->endDateText[4] = (char)('0' + event->endMinute%10);
         eventButton->endDateText[5] = '\0';
 
-        sprintf(eventButton->eventTitleText, "%s", (*event)->name);
+        sprintf(eventButton->eventTitleText, "%s", event->name);
     }
     eventButton->beginDate.text = eventButton->beginDateText;
     eventButton->endDate.text = eventButton->endDateText;

@@ -20,6 +20,8 @@ void InitDigitChanger(DigitChanger* digitChanger, Font* font, float fontSize, Re
         startValue = 9;
     }
     SetValueForDigitChanger(digitChanger, startValue);
+
+    digitChanger->hasChanged = false;
 }
 
 void DrawDigitChanger(DigitChanger* digitChanger) {
@@ -45,7 +47,16 @@ void SetValueForDigitChanger(DigitChanger* digitChanger, int value) {
     if (value >= 0 && value <= 9) {
         digitChanger->value = value;
         digitChanger->digitDisplay.text = GetDigit(digitChanger->value);
+        digitChanger->hasChanged = true;
     }
+}
+
+bool HasIDigitChangerChangeValue(DigitChanger* digitChanger) {
+    bool result = digitChanger->hasChanged;
+    if (result) {
+        digitChanger->hasChanged = false;
+    }
+    return result;
 }
 
 static char* GetDigit(int digit) {

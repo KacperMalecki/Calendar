@@ -22,7 +22,7 @@ void InitEventsList(EventsList *eventsList, LanguageTable* languageTable, Font* 
     //  event display buttons
     for (int i = 0; i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
         bttn = eventsList->eventDisplay[i].button;
-        InitEventButton(&eventsList->eventDisplay[i], font, 20.f, 35.f, (Rectangle){680, 300 + 55 * i, 500, 50}, bttn.normal, bttn.highlighted, bttn.pressed, nullptr);
+        InitEventButton(&eventsList->eventDisplay[i], font, 20.f, 25.f, (Rectangle){680, 300 + 55 * i, 500, 50}, bttn.normal, bttn.highlighted, bttn.pressed, nullptr);
         eventsList->eventDisplay[i].beginDate.setts.color = eventsList->textColor;
         eventsList->eventDisplay[i].endDate.setts.color = eventsList->textColor;
         eventsList->eventDisplay[i].eventTitle.setts.color = eventsList->textColor;
@@ -32,6 +32,7 @@ void InitEventsList(EventsList *eventsList, LanguageTable* languageTable, Font* 
     eventsList->hidden = true;
     eventsList->wasClosed = false;
     eventsList->titleText[0] = '\0';
+    eventsList->dayNr = 0;
 }
 
 void DrawEventsList(EventsList *eventsList) {
@@ -61,10 +62,6 @@ void UpdateEventsList(EventsList *eventsList, Vector2 mousePosition) {
             eventsList->active = false;
             eventsList->wasClosed = true;
         }
-        /*if (WasButtonPressed(&eventsList->addEventButton.button)) {
-            eventsList->active = false;
-            //  TODO: there may be a need for an update of the list
-        }*/
         for (int i = 0; i < *eventsList->nrOfEventsForToday && i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
             UpdateEventButton(&eventsList->eventDisplay[i], mousePosition);
         }
@@ -76,12 +73,12 @@ void UseColorsForEventsList(EventsList *eventsList) {
     eventsList->closeButton.textField.setts.color = eventsList->textColor;
     eventsList->addEventButton.textField.setts.color = eventsList->textColor;
     eventsList->title.setts.color = eventsList->titleTextColor;
-    //  TODO:       ##########################################
 }
 
 void SetTitleForEventsList(EventsList *eventsList, int year, int month, int day) {
     sprintf(eventsList->titleText, "%d. %s %d", day, GetLanguageUnit(eventsList->languageTable, MonthNumberToString(month))->value, year);
     eventsList->title.text = eventsList->titleText;
+    eventsList->dayNr = day;
 }
 
 bool WasClosedEventsList(EventsList *eventsList) {
@@ -92,7 +89,7 @@ bool WasClosedEventsList(EventsList *eventsList) {
 
 void RefreshEventsList(EventsList *eventsList) {
     for (int i = 0; i < *eventsList->nrOfEventsForToday && i < MAX_NUMBER_OF_EVENTS_PER_DAY; i++) {
-        eventsList->eventDisplay[i].event = &(&eventsList->listOfEventsForToday)[i];
+        eventsList->eventDisplay[i].event = &(eventsList->listOfEventsForToday[i]);
         SetEventInfoForEventButton(&eventsList->eventDisplay[i], eventsList->eventDisplay[i].event);
     }
 }

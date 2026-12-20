@@ -8,8 +8,6 @@ static void Draw(AboutTheProgramState *aboutTheProgramState);
 static void UseColorTheme(AboutTheProgramState* aboutTheProgramState, ColorTheme* colorTheme);
 
 void InitAboutTheProgramState(AboutTheProgramState* aboutTheProgramState, LanguageTable* languageTable, Settings* settings, ColorTheme* colorTheme, Font* font, char* errorMessage) {
-    //  TODO:
-    //
     aboutTheProgramState->languageTable = languageTable;
     aboutTheProgramState->settings = settings;
     aboutTheProgramState->font = font;
@@ -39,7 +37,7 @@ void InitAboutTheProgramState(AboutTheProgramState* aboutTheProgramState, Langua
     SetDimensionsForTextField(&aboutTheProgramState->releaseDateSection.setts, (Vector2){150, 380}, 50, TEXT_LEFT);
     aboutTheProgramState->releaseDateSection.setts.color = aboutTheProgramState->aboutSectionClr;
     //  release date text - data
-    InitTextField(&aboutTheProgramState->releaseDateData, font, "??.12.2026");
+    InitTextField(&aboutTheProgramState->releaseDateData, font, "21.12.2026");
     SetDimensionsForTextField(&aboutTheProgramState->releaseDateData.setts, (Vector2){825, 380}, 50, TEXT_LEFT);
     aboutTheProgramState->releaseDateData.setts.color = aboutTheProgramState->aboutDataClr;
     //  programming language section
@@ -57,7 +55,6 @@ void InitAboutTheProgramState(AboutTheProgramState* aboutTheProgramState, Langua
     //  github button
     bttn = &aboutTheProgramState->githubLinkButton.button;
     InitTextFieldButton(&aboutTheProgramState->githubLinkButton, font, GITHUB_LINK, 50, (Rectangle){800, 590, 1100, 90}, bttn->normal, bttn->highlighted, bttn->pressed);
-    //aboutTheProgramState->programmingLangData.setts.color = aboutTheProgramState->aboutSectionClr;    //  TODO: ???????
     aboutTheProgramState->githubLinkButton.textField.setts.color = aboutTheProgramState->hyperlinkClr;
     //  raylib section
     InitTextFieldLocalized(&aboutTheProgramState->raylibInfo, font, GetLanguageUnit(languageTable, "RaylibInfo"));
@@ -67,8 +64,6 @@ void InitAboutTheProgramState(AboutTheProgramState* aboutTheProgramState, Langua
     InitTextFieldLocalized(&aboutTheProgramState->collegiumWitelonaInfo, font, GetLanguageUnit(languageTable, "CollegiumWitelonaInfo"));
     SetDimensionsForTextField(&aboutTheProgramState->collegiumWitelonaInfo.setts, (Vector2){150, 900}, 50, TEXT_LEFT);
     aboutTheProgramState->collegiumWitelonaInfo.setts.color = aboutTheProgramState->aboutSectionClr;
-
-    //  TODO: finish this function, so the program can run properly with a crash!!!!!!!!!!!!!
 }
 void RunAboutTheProgramState(AboutTheProgramState* aboutTheProgramState, ProgramState* currentProgramState) {
     while (*currentProgramState == STATE_ABOUT_THE_PROGRAM && !WindowShouldClose()) {
@@ -90,8 +85,6 @@ void UnloadAboutTheProgramState(AboutTheProgramState* aboutTheProgramState) {
 }
 
 static void Update(AboutTheProgramState* aboutTheProgramState, ProgramState* currentProgramState) {
-    //  TODO:
-    //
     //  scaling mouse position
     Vector2 mousePosScaled;
     ScaleMousePosition(&mousePosScaled);

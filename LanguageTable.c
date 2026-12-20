@@ -94,7 +94,7 @@ bool LoadLanguage(LanguageTable* languageTable, const char* filePath) {
                 found = nullptr;
                 index = 0;
 
-                if (fgets(buffer, sizeof(buffer), file) == nullptr) {       /*      is it REALLY safe to use???     */
+                if (fgets(buffer, sizeof(buffer), file) == nullptr) {
                     result = false;
                 }
                 if (fgets(buffer, sizeof(buffer), file) == nullptr) {
