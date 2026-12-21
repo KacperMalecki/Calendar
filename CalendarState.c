@@ -327,13 +327,17 @@ static void TryToAddSaveEvent(CalendarState* calendarState) {
             (**calendarState->eventEditor.currentEvent).endHour = data.endHour;
             (**calendarState->eventEditor.currentEvent).endMinute = data.endMinute;
 
-            free((**calendarState->eventEditor.currentEvent).name);
+            /*if ((**calendarState->eventEditor.currentEvent).name != nullptr) {
+                free((**calendarState->eventEditor.currentEvent).name);
+            }*/
             (**calendarState->eventEditor.currentEvent).name = malloc((strlen(data.name) + 1) * sizeof(data.name[0]));
             strcpy((**calendarState->eventEditor.currentEvent).name, data.name);
 
             (**calendarState->eventEditor.currentEvent).textLinesOfDescription = data.textLinesOfDescription;
 
-            free((**calendarState->eventEditor.currentEvent).description);
+            /*if ((**calendarState->eventEditor.currentEvent).description != nullptr) {
+                free((**calendarState->eventEditor.currentEvent).description);
+            }*/
             (**calendarState->eventEditor.currentEvent).description = malloc((strlen(data.description) + 1) * sizeof(data.description[0]));
             strcpy((**calendarState->eventEditor.currentEvent).description, data.description);
 
